@@ -62,9 +62,16 @@ app-shell
 
 - The page sits on the right of the side menu (`lg:pl-72`), with `py-10` above and below and
   `px-4 sm:px-6 lg:px-8` on the sides.
-- It starts with the [page header](#page-header). A detail page has a breadcrumb above the
-  title, which leads back to the list, as in My Nethesis. Views of the same page are tabs
-  (`NeTabs`) below the title, as *Firewall rules* in NethSecurity.
+- It starts with the [page header](#page-header). Views of the same page are tabs (`NeTabs`)
+  below the title, as *Firewall rules* in NethSecurity.
+- A detail page, such as the page of one event or one customer, has a breadcrumb above the
+  title, as in My Nethesis, which leads back to the list:
+  - the title of the list page, as a link to it, then an `angle-right` icon, then the name of
+    the object, in Text/Tertiary neutral, all in `text-xs`, with `mb-7` below;
+  - a `<nav>` labelled *Breadcrumb* (*Percorso di navigazione*), with the name of the object
+    marked as the current page (`aria-current="page"`); while the object loads, a skeleton
+    takes the place of its name;
+  - it takes the place of a back link or button, such as *Go to Events*: don't add one.
 - Toasts appear over the page, as [Toasts](#toasts) says.
 
 ## Page header

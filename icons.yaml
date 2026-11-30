@@ -361,6 +361,12 @@
   category: interface
   use: Switch to the light theme.
 
+- id: breadcrumb-separator
+  meaning: Breadcrumb separator
+  icon: angle-right
+  category: interface
+  use: Between the list page and the current page in the breadcrumb of a detail page.
+
 - id: compact-view
   meaning: Compact view
   icon: table-cells
