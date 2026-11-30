@@ -158,6 +158,10 @@ form-in-page
 - A page that lists objects follows the
   [*Table page* pattern](https://nethesis.github.io/vue-components/?path=/story/patterns-table-page--standard):
   the toolbar with search and filters above the table, the actions of each row on its right.
+- When the objects of a table have a page of their own, each row has the *Details* button
+  (`tertiary`, with the eye icon) as its first action, before the menu of the other actions, as
+  in the pattern. The name of the object can link to the same page, but it does not replace the
+  button. Its text follows [Buttons and actions](?page=writing-guidelines#buttons-and-actions) in the writing guidelines.
 - A table that can hold more rows than fit in a page has `NePaginator` in the `paginator` slot
   of `NeTable`. It shows 10 rows by default, and the user can choose 5, 10, 25, 50 or 100.
 - The number of rows the user chooses is kept for that user and that table, also after signing
