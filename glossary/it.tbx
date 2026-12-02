@@ -217,6 +217,46 @@
 </tig>
 </langSet>
 </termEntry>
+<termEntry id="license">
+<descrip>The unit that counts the use of a product: a NethSecurity system, a NethVoice application configured with a user domain, or a user domain configured on one or more collaboration applications of NethService, such as WebTop, Mail, Roundcube Webmail, Nextcloud or Samba file server.</descrip>
+<descrip type="Usage note">A user domain counts once, however many applications share it. &quot;License&quot; also means the right to use an add-on sold by licenses, counted apart from the licenses of the products. A system with a subscription is registered, not &quot;licensed&quot; (&quot;con licenza&quot;).</descrip>
+<langSet xml:lang="en">
+<tig>
+<term>License</term>
+</tig>
+</langSet>
+<langSet xml:lang="it">
+<tig>
+<term>Licenza</term>
+</tig>
+</langSet>
+</termEntry>
+<termEntry id="license--forbidden-postazione">
+<langSet xml:lang="en">
+<tig>
+<term>License</term>
+<termNote type="administrativeStatus">forbidden</termNote>
+</tig>
+</langSet>
+<langSet xml:lang="it">
+<tig>
+<term>Postazione</term>
+</tig>
+</langSet>
+</termEntry>
+<termEntry id="license--forbidden-licenza-d-uso">
+<langSet xml:lang="en">
+<tig>
+<term>License</term>
+<termNote type="administrativeStatus">forbidden</termNote>
+</tig>
+</langSet>
+<langSet xml:lang="it">
+<tig>
+<term>Licenza d'uso</term>
+</tig>
+</langSet>
+</termEntry>
 <termEntry id="nethshop">
 <descrip>The Nethesis online shop for Nethesis products and services, such as add-ons, appliances and training.</descrip>
 <descrip type="Translation needed">No</descrip>
@@ -497,7 +537,7 @@
 </termEntry>
 <termEntry id="notes">
 <descrip>Free text that users write on an object, such as a system, a company or a contact, to keep information about it for themselves and their colleagues.</descrip>
-<descrip type="Usage note">Notes belong to the object and change with it. A comment, as on an alert, is a message of a conversation, with its author and its date.</descrip>
+<descrip type="Usage note">Notes belong to the object and change with it. A comment, as on an alert, is a message of a conversation, with its author and its date. &quot;Appunti&quot; stays right for the clipboard: &quot;Copia negli appunti&quot;.</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Notes</term>
@@ -506,6 +546,45 @@
 <langSet xml:lang="it">
 <tig>
 <term>Note</term>
+</tig>
+</langSet>
+</termEntry>
+<termEntry id="notes--forbidden-commenti">
+<langSet xml:lang="en">
+<tig>
+<term>Notes</term>
+<termNote type="administrativeStatus">forbidden</termNote>
+</tig>
+</langSet>
+<langSet xml:lang="it">
+<tig>
+<term>Commenti</term>
+</tig>
+</langSet>
+</termEntry>
+<termEntry id="notes--forbidden-annotazioni">
+<langSet xml:lang="en">
+<tig>
+<term>Notes</term>
+<termNote type="administrativeStatus">forbidden</termNote>
+</tig>
+</langSet>
+<langSet xml:lang="it">
+<tig>
+<term>Annotazioni</term>
+</tig>
+</langSet>
+</termEntry>
+<termEntry id="notes--forbidden-appunti">
+<langSet xml:lang="en">
+<tig>
+<term>Notes</term>
+<termNote type="administrativeStatus">forbidden</termNote>
+</tig>
+</langSet>
+<langSet xml:lang="it">
+<tig>
+<term>Appunti</term>
 </tig>
 </langSet>
 </termEntry>
@@ -1018,6 +1097,45 @@
 <langSet xml:lang="it">
 <tig>
 <term>Vista compatta</term>
+</tig>
+</langSet>
+</termEntry>
+<termEntry id="compact-view--forbidden-modalita-compatta">
+<langSet xml:lang="en">
+<tig>
+<term>Compact view</term>
+<termNote type="administrativeStatus">forbidden</termNote>
+</tig>
+</langSet>
+<langSet xml:lang="it">
+<tig>
+<term>Modalità compatta</term>
+</tig>
+</langSet>
+</termEntry>
+<termEntry id="compact-view--forbidden-visualizzazione-compatta">
+<langSet xml:lang="en">
+<tig>
+<term>Compact view</term>
+<termNote type="administrativeStatus">forbidden</termNote>
+</tig>
+</langSet>
+<langSet xml:lang="it">
+<tig>
+<term>Visualizzazione compatta</term>
+</tig>
+</langSet>
+</termEntry>
+<termEntry id="compact-view--forbidden-vista-ridotta">
+<langSet xml:lang="en">
+<tig>
+<term>Compact view</term>
+<termNote type="administrativeStatus">forbidden</termNote>
+</tig>
+</langSet>
+<langSet xml:lang="it">
+<tig>
+<term>Vista ridotta</term>
 </tig>
 </langSet>
 </termEntry>

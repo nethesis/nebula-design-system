@@ -91,6 +91,23 @@
     A system that goes beyond its tier is "Over the tier" ("Oltre la fascia"). For the level of a
     subscription, such as Community or Enterprise, use "Plan" ("Piano").
 
+- id: license
+  en: License
+  it: Licenza
+  definition: >-
+    The unit that counts the use of a product: a NethSecurity system, a NethVoice application
+    configured with a user domain, or a user domain configured on one or more collaboration
+    applications of NethService, such as WebTop, Mail, Roundcube Webmail, Nextcloud or Samba file
+    server.
+  products: [my]
+  avoid:
+    en: [Licence, Seat, Entitlement]
+    it: [Postazione, Licenza d'uso]
+  notes: >-
+    A user domain counts once, however many applications share it. "License" also means the
+    right to use an add-on sold by licenses, counted apart from the licenses of the products. A
+    system with a subscription is registered, not "licensed" ("con licenza").
+
 - id: nethshop
   en: NethShop
   untranslatable: true
@@ -224,9 +241,13 @@
     Free text that users write on an object, such as a system, a company or a contact, to keep
     information about it for themselves and their colleagues.
   products: [my, nethvoice]
+  avoid:
+    en: [Comments, Annotations]
+    it: [Commenti, Annotazioni, Appunti]
   notes: >-
     Notes belong to the object and change with it. A comment, as on an alert, is a message of a
-    conversation, with its author and its date.
+    conversation, with its author and its date. "Appunti" stays right for the clipboard: "Copia
+    negli appunti".
 
 # Actions
 
@@ -431,6 +452,9 @@
     A view of the interface with tighter spacing and the same font sizes, chosen by the user from
     the account menu. Its opposite is the standard view ("vista standard").
   products: [my]
+  avoid:
+    en: [Compact mode, Dense view, Condensed view]
+    it: [Modalità compatta, Visualizzazione compatta, Vista ridotta]
   notes: >-
     Menu items: "Switch to compact view" ("Passa alla vista compatta") and "Switch to standard
     view" ("Passa alla vista standard").
