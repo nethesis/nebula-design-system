@@ -39,9 +39,19 @@ so that it agrees with this guide. Remove an item once it is done.
   - the My Nethesis tokens mention NethService;
   - `Text/Warning` says "on rose background";
   - `Border/Ring/Toast` and the `Border/Accent` tokens say "components like InlineNotification";
+  - `Text/Danger` says "on rose background", while it is the text of dangers and errors;
+  - `Border/Ring/Error-focus` says "components like InlineNotification", while it is the ring of
+    an input with an error;
+  - `Elevation/L0`, `L2`, `L2 invert`, `L3` and `L4` say "Background color for content on S0 (es:
+    cards)": S0 does not exist, "es:" is Italian, and each level has its own use (L0 the sidebar
+    and the top bar, L1 the page and the drawer, each next level content on the previous one, L2
+    invert the L0 color on an L1 surface); `Elevation/L1` also says "es:";
   - 29 `Surface` tokens (Rounded icon, Phone island, Toggle, Skeleton, Scrollbar, the status
     surfaces…) and the 5 `Text/Calls and status` tokens say "Icons or content not text", the
     description of the Icon tokens.
+
+  Until Figma is fixed, `scripts/import-colors.mjs` replaces these copies in `colors.json`: with the right
+  description when its meaning is known, otherwise with none.
 - [ ] **Semantic colors** variables: 163 of the 251 tokens have no description, among them 52 of the
   56 `Icon` tokens, 30 of the 47 `Text` tokens and all the `Utility` tokens. The site and
   `colors.json` show the descriptions to designers and coding agents.
