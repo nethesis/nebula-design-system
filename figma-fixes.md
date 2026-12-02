@@ -46,8 +46,9 @@ so that it agrees with this guide. Remove an item once it is done.
   56 `Icon` tokens, 30 of the 47 `Text` tokens and all the `Utility` tokens. The site and
   `colors.json` show the descriptions to designers and coding agents.
 - [ ] **Semantic colors** variables: the `Product Primary/<product>/Focus` tokens are shade 200 in
-  the dark theme, while vue-components and My Nethesis use shade 300
-  (`dark:focus:ring-primary-300`), as the site does. Change them to shade 300.
+  the dark theme, while vue-components, My Nethesis and this guide use shade 300
+  (`dark:focus-visible:ring-primary-300`). Change them to shade 300. Until then,
+  `scripts/import-colors.mjs` writes shade 300 in `colors.json`.
 - [ ] **Semantic colors** variables: add `Icon/Favourite hover`, Indigo/900 in the light theme
   and Indigo/300 in the dark one, the hover color of the favorite star (see the `favorite` icon),
   and give `Icon/Favourite` a description: "The favorite star, solid and outline". My Nethesis

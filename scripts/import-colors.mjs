@@ -48,8 +48,20 @@ const rename = (name) => {
   return name
 }
 
-const semantic = raw.semantic.map(([figmaName, lightRef, lightHex, darkRef, darkHex, description]) => {
+// Values fixed here until the Figma file is fixed (see figma-fixes.md): the
+// Product Primary/<product>/Focus tokens take shade 300 in the dark theme, as
+// the focus ring does in the products, not the shade 200 of Figma.
+const primitiveHex = new Map(primitives.map((p) => [p.name, p.hex]))
+const fixDark = (name, ref, hex) => {
+  const shade200 = /^Primitive:([A-Za-z]+)\/200$/.exec(ref ?? '')
+  if (!/^Product Primary\/[^/]+\/Focus$/.test(name) || !shade200) return [ref, hex]
+  const fixed = `${shade200[1]}/300`
+  return [`Primitive:${fixed}`, primitiveHex.get(fixed) ?? hex]
+}
+
+const semantic = raw.semantic.map(([figmaName, lightRef, lightHex, figmaDarkRef, figmaDarkHex, description]) => {
   const name = rename(figmaName)
+  const [darkRef, darkHex] = fixDark(name, figmaDarkRef, figmaDarkHex)
   for (const hex of [lightHex, darkHex]) {
     if (!HEX.test(hex)) errors.push(`${name}: invalid color ${hex}`)
   }
