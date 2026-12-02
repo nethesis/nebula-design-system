@@ -76,7 +76,8 @@ export const ICON_CATEGORIES: { id: IconCategory; title: string; description: st
   {
     id: 'objects',
     title: 'Nethesis objects',
-    description: 'Objects and actions that only a Nethesis custom icon represents.'
+    description:
+      'Objects of the products, such as the objects created by the user, and actions that only a Nethesis custom icon represents.'
   },
   { id: 'brands', title: 'Brands', description: 'Logos of other companies and services.' }
 ]

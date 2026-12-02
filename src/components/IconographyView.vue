@@ -396,16 +396,36 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
             v-if="customMeanings.has(`${group.pack}:${item.name}`)"
             class="mb-0 flex flex-col gap-1 text-xs"
           >
-            <li v-for="entry in customMeanings.get(`${group.pack}:${item.name}`)" :key="entry.id">
-              <a
-                :href="`#icon-${entry.id}`"
-                class="text-primary-700 underline dark:text-primary-500"
-                >{{
-                  entry.category === 'sidebar' && group.pack !== 'ns-light'
-                    ? `Sidebar: ${entry.meaning}`
-                    : entry.meaning
-                }}</a
+            <li
+              v-for="entry in customMeanings.get(`${group.pack}:${item.name}`)"
+              :key="entry.id"
+              class="flex items-center justify-center gap-1"
+            >
+              <span>{{
+                entry.category === 'sidebar' && group.pack !== 'ns-light'
+                  ? `Sidebar: ${entry.meaning}`
+                  : entry.meaning
+              }}</span>
+              <!-- the same icon can appear in two packs: the copied mark is per card -->
+              <NeButton
+                kind="tertiary"
+                size="xs"
+                :title="copiedId === `${group.pack}:${entry.id}` ? 'Link copied' : 'Copy link'"
+                @click="copyLink(`${group.pack}:${entry.id}`, `icon-${entry.id}`)"
               >
+                <FontAwesomeIcon
+                  :icon="copiedId === `${group.pack}:${entry.id}` ? faCheck : faLink"
+                  class="size-3"
+                  aria-hidden="true"
+                />
+                <span class="sr-only">
+                  {{
+                    copiedId === `${group.pack}:${entry.id}`
+                      ? 'Link copied'
+                      : `Copy link to ${entry.meaning}`
+                  }}
+                </span>
+              </NeButton>
             </li>
           </ul>
           <span v-else class="text-xs text-gray-500 italic dark:text-gray-400">No meaning yet</span>

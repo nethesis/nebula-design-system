@@ -239,6 +239,16 @@
   avoid: [message]
   products: [my]
 
+- id: chat
+  meaning: Chat
+  icon: message
+  category: actions
+  use: >-
+    Open a chat with a person, such as an operator or the caller of a queue, and the messages of
+    a chat.
+  notFor: The comments of an alert, which use comment.
+  products: [nethvoice]
+
 # Navigation
 
 - id: go-to
@@ -391,6 +401,7 @@
     color, the outline one too: a favorite differs by its shape, not by its color. On hover, the
     star moves away from the background, with no background of its own: the Icon/Favourite hover
     color, Indigo/900 in the light theme and Indigo/300 in the dark one.
+  notFor: An object created by the user, such as a custom zone or blocklist, which uses star-of-life.
   avoid: [heart, bookmark]
   glossary: [favorite]
   products: [my, nethvoice]
@@ -404,7 +415,7 @@
     Next to the name of an object in a list, it shows that the object has notes; its tooltip
     shows them. It is a button with the Notes label and the Icon/Secondary color; on hover it
     takes Indigo/900 in the light theme and Indigo/300 in the dark one, as the favorite star.
-  notFor: A chat or the comments of an alert, which use comment.
+  notFor: A chat, which uses message, or the comments of an alert, which use comment.
   glossary: [notes]
   products: [my]
 
@@ -617,6 +628,13 @@
   use: Operators.
   products: [nethvoice]
 
+- id: section-messages
+  meaning: Messages
+  icon: message
+  category: sidebar
+  use: The chat of NethVoice CTI.
+  products: [nethvoice]
+
 - id: section-queues
   meaning: Queues
   icon: users
@@ -645,8 +663,8 @@
   use: The Applications section of NethVoice CTI, with the integrations of other applications.
   products: [nethvoice]
 
-# Objects: Nethesis custom icons for objects and actions that Font Awesome
-# does not have
+# Objects: objects of the products, and Nethesis custom icons for objects and
+# actions that Font Awesome does not have
 
 - id: applications
   meaning: Applications
@@ -736,6 +754,81 @@
   category: objects
   use: Show items in a grid, divided into groups.
   products: [nethvoice]
+
+- id: keypad
+  meaning: Keypad
+  icon: grid-round
+  pack: ns-solid
+  category: objects
+  use: Open the keypad during a call, in Phone Island.
+  products: [nethvoice]
+
+- id: switch-call
+  meaning: Switch device or call
+  icon: arrows-repeat
+  pack: ns-solid
+  category: objects
+  use: >-
+    Move a call to another device of the user, and switch between the two calls of a transfer, in
+    Phone Island.
+  products: [nethvoice]
+
+- id: stop-screen-share
+  meaning: Stop screen sharing
+  icon: display-slash
+  pack: ns-solid
+  category: objects
+  use: Stop sharing your screen during a video call, in Phone Island.
+  products: [nethvoice]
+
+- id: open-side-panel
+  meaning: Open the other actions
+  icon: open
+  pack: ns-solid
+  category: objects
+  use: Open the side panel of Phone Island with the other actions of a call.
+  products: [nethvoice]
+
+- id: close-side-panel
+  meaning: Close the other actions
+  icon: close
+  pack: ns-solid
+  category: objects
+  use: Close the side panel of Phone Island with the other actions of a call.
+  notFor: Closing a modal, a drawer or a notification, which uses xmark.
+  products: [nethvoice]
+
+- id: ai
+  meaning: AI
+  icon: ai-spark
+  pack: ns-solid
+  category: objects
+  use: >-
+    Features that use artificial intelligence, such as the button of the top bar that opens the
+    AI assistant, or the AI agents of NethVoice.
+  products: [my, nethvoice]
+  notes: My Nethesis fills it with a color gradient in the top bar.
+
+- id: custom-object
+  meaning: Custom object
+  icon: star-of-life
+  category: objects
+  use: >-
+    An object created by the user, next to the icons of the predefined ones of the same kind: a
+    custom firewall zone, in the lists of zones and of interfaces and among the presets when
+    creating a zone, and a custom blocklist of Threat Shield.
+  avoid: [star]
+  products: [nethsecurity]
+  notes: NethSecurity still uses star, the icon of a favorite, and is to be changed.
+
+- id: license
+  meaning: License
+  icon: receipt
+  category: objects
+  use: Licenses, such as the cards and the counters of the licenses.
+  glossary: [license]
+  products: [my]
+  notes: On the card of the licenses of a product, My Nethesis shows the logo of the product instead.
 
 # Brands
 
