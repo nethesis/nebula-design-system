@@ -49,6 +49,7 @@ import {
   focusRing2
 } from '../src/foundations.ts'
 import { tokenAnchor } from '../src/text.ts'
+import { PAGE_TEXTS, type PageId } from '../src/page-texts.ts'
 import {
   ICON_CATEGORIES,
   ICON_PACK_LABELS,
@@ -82,7 +83,7 @@ const json = (value: unknown, levels: number) => `${format(value, levels, '')}\n
 // The file published for each page of the site. The links of the markdown
 // files to other pages (?page=glossary) point to these files, which an agent
 // can read, keeping the anchor as a hint to the section.
-export const PAGE_FILES: Record<string, string> = {
+export const PAGE_FILES: Record<PageId, string> = {
   introduction: 'introduction.md',
   'writing-guidelines': 'writing-guidelines.md',
   glossary: 'glossary.json',
@@ -100,7 +101,7 @@ export const PAGE_FILES: Record<string, string> = {
 const markdown = (path: string) =>
   file(path)
     .replace(/```example\n[a-z0-9-]+\n```\n\n?/g, '')
-    .replace(/\]\(\?page=([a-z-]+)(#[a-z0-9-]+)?\)/g, (_, id: string, anchor = '') => {
+    .replace(/\]\(\?page=([a-z-]+)(#[a-z0-9-]+)?\)/g, (_, id: PageId, anchor = '') => {
       if (!PAGE_FILES[id]) throw new Error(`${path}: no published file for ?page=${id}`)
       return `](${PAGE_FILES[id]}${anchor})`
     })
@@ -148,7 +149,7 @@ function foundations() {
     },
     iconography: {
       source: page('iconography'),
-      note: 'Which icon to use for each meaning, from which package: icons.json. Font Awesome Solid icons, and Nethesis custom icons where icons.json uses them; Light custom icons only for the icons.json entries with light: true, such as the inactive sections of the main sidebar. Import each icon by name from its package and pass the imported object to FontAwesomeIcon, from @fortawesome/vue-fontawesome; do not register icons with library.add() to use them by name. Hide icons next to a text label with aria-hidden="true"; an icon without text needs a label and a tooltip.',
+      note: 'packages are the icon packages, with the version to install; sizes are the icon sizes. Which icon to use for each meaning, from which package, and how to import it: icons.json. Icons and screen readers: accessibility.md.',
       packages: ICON_PACKAGES,
       sizes: ICON_SIZES
     },
@@ -158,7 +159,7 @@ function foundations() {
       radii: RADII.map((radius) => ({ ...radius, rem: radius.px === 9999 ? null : rem(radius.px) })),
       borderWidths: BORDER_WIDTHS,
       focusRing: {
-        note: 'The focus ring shows which element has the keyboard focus. Focus ring 1 is a 2 px ring around the element; focus ring 2 leaves a 2 px gap between the element and the ring. In code, the primary palette is the palette of the product, so the classes are the same in every product: focus-visible:ring-2 focus-visible:ring-primary-500 for focus ring 1, plus focus-visible:ring-offset-2 for focus ring 2. In the dark theme the ring takes shade 300 (dark:focus-visible:ring-primary-300), the dark value of the Product Primary/<product>/Focus token, and the gap the color of the background (dark:focus-visible:ring-offset-primary-950). On a status color, focus ring 2 uses the classes of that status. styles are the box-shadow values of the Figma effect styles.',
+        note: 'The focus ring shows which element has the keyboard focus. Focus ring 1 is a 2 px ring around the element; focus ring 2 leaves a 2 px gap between the element and the ring. The classes use the primary palette, so they are the same in every product: focus-visible:ring-2 focus-visible:ring-primary-500 for focus ring 1, plus focus-visible:ring-offset-2 for focus ring 2. In the dark theme the ring takes shade 300 (dark:focus-visible:ring-primary-300), the dark value of the Product Primary/<product>/Focus token, and the gap the color of the background (dark:focus-visible:ring-offset-primary-950). On a status color, focus ring 2 uses the classes of that status. styles are the box-shadow values of the Figma effect styles.',
         styles: {
           'Focus ring/1': focusRing1('<ring color>'),
           'Focus ring/2': focusRing2('<ring color>', '<gap color, white by default>')
@@ -179,9 +180,29 @@ function foundations() {
 function glossary() {
   return {
     source: page('glossary'),
-    note: 'Approved terms of Nethesis user interfaces, with their Italian translation (it) and the terms to avoid. untranslatable: keep the English term in Italian too. products lists the products a term applies to, all for every product. link is the term in the Glossary page, to cite in reviews.',
+    note: 'Approved terms of Nethesis user interfaces, with their Italian translation (it) and the terms to avoid. untranslatable: keep the English term in Italian too. products lists the products a term applies to, all for every product. see lists the files with more on the term, with the heading of the section as anchor of link. icons lists the entries of icons.json for the term: the anchor icon-<id> is the entry with that id. link is the term in the Glossary page, to cite in reviews.',
     products: PRODUCT_LABELS,
-    terms: glossaryTerms().map((term) => ({ ...term, link: page('glossary', `term-${term.id}`) }))
+    terms: glossaryTerms().map((term) => ({
+      ...term,
+      ...(term.see
+        ? {
+            see: term.see.map(({ page, anchor, title, section }) => ({
+              title: section ? `${title}: ${section}` : title,
+              link: `${PAGE_FILES[page]}${anchor ? `#${anchor}` : ''}`
+            }))
+          }
+        : {}),
+      ...(term.icons
+        ? {
+            icons: term.icons.map(({ id, meaning, icon }) => ({
+              meaning,
+              icon,
+              link: `${PAGE_FILES.iconography}#icon-${id}`
+            }))
+          }
+        : {}),
+      link: page('glossary', `term-${term.id}`)
+    }))
   }
 }
 
@@ -202,7 +223,7 @@ function icons() {
       .sort()
   return {
     source: page('iconography', 'icon-meanings'),
-    note: 'Use the same icon for the same meaning in every product; NethServer 8 modules, which follow the Carbon Design System, are excluded. icon is the kebab-case name: import it as fa + PascalCase (circle-plus: faCirclePlus) from the package of its pack, and pass the imported object to FontAwesomeIcon. light: true means that the entry also uses the ns-light icon of the same name, as its use says: sidebar entries, for example, use it for the inactive section and the solid one for the active section. avoid lists the Font Awesome Solid icons not to use for that meaning. products lists the products that use the entry; without it, the entry applies to every product. glossary lists the terms of the glossary for the actions and objects of the entry. link is the entry in the Iconography page, to cite in reviews. When a meaning is missing, choose a Font Awesome Solid icon that no other meaning uses. Do not use the custom icons listed in customIconsWithoutMeaning: they have no agreed meaning yet. Inside a badge, do not use the circle-* icons: use the same icon without the circle, such as check instead of circle-check.',
+    note: 'Use the same icon for the same meaning in every product; NethServer 8 modules, which follow the Carbon Design System, are excluded. icon is the kebab-case name: import it as fa + PascalCase (circle-plus: faCirclePlus) from the package of its pack, and pass the imported object to FontAwesomeIcon, from @fortawesome/vue-fontawesome; do not register icons with library.add() to use them by name. The packages and the sizes of icons are in foundations.json. light: true means that the entry also uses the ns-light icon of the same name, as its use says: sidebar entries, for example, use it for the inactive section and the solid one for the active section. Use the ns-light icons only for those entries. avoid lists the Font Awesome Solid icons not to use for that meaning. products lists the products that use the entry; without it, the entry applies to every product. glossary lists the terms of the glossary for the actions and objects of the entry. link is the entry in the Iconography page, to cite in reviews. When a meaning is missing, choose a Font Awesome Solid icon that no other meaning uses. Do not use the custom icons listed in customIconsWithoutMeaning: they have no agreed meaning yet. Inside a badge, do not use the circle-* icons: use the same icon without the circle, such as check instead of circle-check.',
     packs: Object.fromEntries(
       ICON_PACKAGES.map(({ pack, name }) => [pack, { label: ICON_PACK_LABELS[pack], package: name }])
     ),
@@ -229,7 +250,46 @@ function icons() {
   }
 }
 
-const LLMS = `# Nebula Design System
+// llms.txt lists the published files with the descriptions of their pages
+// (src/page-texts.ts). A file that holds several pages takes the descriptions
+// of all of them.
+const LLMS_SECTIONS: { title: string; files: { name: string; pages: PageId[] }[] }[] = [
+  {
+    title: 'Rules',
+    files: [
+      { name: 'Writing guidelines', pages: ['writing-guidelines'] },
+      { name: 'Glossary', pages: ['glossary'] },
+      { name: 'Icons', pages: ['iconography'] },
+      { name: 'Accessibility', pages: ['accessibility'] },
+      { name: 'Loading and errors', pages: ['loading-and-errors'] },
+      { name: 'Layout', pages: ['layout'] }
+    ]
+  },
+  {
+    title: 'Foundations',
+    files: [
+      { name: 'Colors', pages: ['colors'] },
+      { name: 'Foundations', pages: ['typography', 'spacing-and-border', 'elevation-and-shadow'] }
+    ]
+  },
+  { title: 'Optional', files: [{ name: 'Introduction', pages: ['introduction'] }] }
+]
+
+const COMPONENTS = `## Components
+
+- [Components and patterns](https://nethesis.github.io/vue-components/components.json): the components of @nethesis/vue-components and its patterns, with what each one is for, the replacement of deprecated components, and links to their code and Storybook pages
+`
+
+function llms() {
+  const section = ({ title, files }: (typeof LLMS_SECTIONS)[number]) =>
+    `## ${title}\n\n${files
+      .map(({ name, pages }) => {
+        const description = pages.map((id) => PAGE_TEXTS[id].description).join(' ')
+        return `- [${name}](${PAGE_FILES[pages[0]]}): ${description}`
+      })
+      .join('\n')}\n`
+  const [rules, ...others] = LLMS_SECTIONS.map(section)
+  return `# Nebula Design System
 
 > Rules shared by the user interfaces of Nethesis products: writing guidelines, glossary and
 > visual foundations. The components are in @nethesis/vue-components
@@ -239,32 +299,12 @@ const LLMS = `# Nebula Design System
 
 The pages of the site (${SITE}) are built in the browser. Read these files instead.
 
-## Rules
-
-- [Writing guidelines](writing-guidelines.md): how to write interface text, from voice and tone to buttons, forms, table filters, empty states, modals and notifications, numbers and dates, and text ready for translation (parameters, links to other labels)
-- [Glossary](glossary.json): approved terms, Italian translations and terms to avoid
-- [Icons](icons.json): which icon to use for each meaning, and the icons to avoid
-- [Accessibility](accessibility.md): the choices Nebula makes to meet WCAG, for contrast, color, keyboard, focus, pointer and touch (target size), and screen readers
-- [Loading and errors](loading-and-errors.md): how a page shows loading, errors, empty lists and the state of an action
-- [Layout](layout.md): where the parts of a page go: the app shell with the side menu and the top bar, the breadcrumb of detail pages, the page header, the buttons of cards and dialogs, dashboards of cards, forms and the notifications about a field, the pagination of tables, small screens, toasts
-
-## Components
-
-- [Components and patterns](https://nethesis.github.io/vue-components/components.json): the components of @nethesis/vue-components and its patterns, with what each one is for, the replacement of deprecated components, and links to their code and Storybook pages
-
-## Foundations
-
-- [Colors](colors.json): semantic color tokens for the light and the dark theme, with their Tailwind CSS classes
-- [Foundations](foundations.json): typography, iconography, spacing, border radius and width, focus ring (shade 500 of the product palette, shade 300 in the dark theme), elevation and shadow
-
-## Optional
-
-- [Introduction](introduction.md): what the design system is made of, and how it applies to NethServer 8
-`
+${[rules, COMPONENTS, ...others].join('\n')}`
+}
 
 // the published files, each built only when it is requested
 export const SOURCES: Record<string, () => string> = {
-  'llms.txt': () => LLMS,
+  'llms.txt': llms,
   'writing-guidelines.md': () => markdown('content/writing-guidelines.md'),
   'introduction.md': () => markdown('content/introduction.md'),
   'accessibility.md': () => markdown('content/accessibility.md'),

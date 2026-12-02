@@ -23,6 +23,7 @@ import { fal as nsLight } from '@nethesis/nethesis-light-svg-icons'
 import { fab as nsBrands } from '@nethesis/nethesis-brands-svg-icons'
 import { slug } from './slug.mjs'
 import { validateGlossary, validateIcons } from './validate-data.mjs'
+import { PAGE_TEXTS } from '../src/page-texts.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const checkOnly = process.argv.includes('--check')
@@ -49,9 +50,25 @@ const iconNames = Object.fromEntries(
 )
 
 const entries = parse(readFileSync(join(root, 'glossary.yaml'), 'utf8'))
+// The sections of each page, by anchor, for the see field of the glossary.
+// The headings of the pages written in markdown are read here; the anchors of
+// the other pages are checked by sources.test.mjs.
+const sections = new Map(
+  Object.keys(PAGE_TEXTS).map((page) => {
+    let text
+    try {
+      text = readFileSync(join(root, 'content', `${page}.md`), 'utf8')
+    } catch {
+      return [page, null]
+    }
+    return [page, new Map([...text.matchAll(/^#{2,6} (.+)$/gm)].map(([, title]) => [slug(title), title]))]
+  })
+)
 const icons = parse(readFileSync(join(root, 'icons.yaml'), 'utf8'))
 const errors = [
-  ...validateGlossary(entries),
+  ...validateGlossary(entries, {
+    pageAnchors: new Map([...sections].map(([page, titles]) => [page, titles && new Set(titles.keys())]))
+  }),
   ...validateIcons(icons, {
     glossaryIds: new Set(Array.isArray(entries) ? entries.map((entry) => entry?.id) : []),
     iconNames
@@ -177,7 +194,24 @@ for (const entry of icons) if (entry.category === 'sidebar') entry.light = true
 
 const generated = join(root, 'src', 'generated')
 mkdirSync(generated, { recursive: true })
-writeFileSync(join(generated, 'glossary.json'), JSON.stringify(entries, null, 2))
+// For the links of each term: the pages and sections of its see field, with
+// their titles, and the icons of icons.yaml that name the term
+const glossaryData = entries.map((entry) => {
+  const see = entry.see?.map((target) => {
+    const [page, anchor] = target.split('#')
+    const section = anchor && sections.get(page)?.get(anchor)
+    return { page, anchor, title: PAGE_TEXTS[page].title, ...(section ? { section } : {}) }
+  })
+  const termIcons = icons
+    .filter((icon) => icon.glossary?.includes(entry.id))
+    .map(({ id, meaning, icon, pack = 'fa-solid' }) => ({ id, meaning, icon, pack }))
+  return {
+    ...entry,
+    ...(see ? { see } : {}),
+    ...(termIcons.length ? { icons: termIcons } : {})
+  }
+})
+writeFileSync(join(generated, 'glossary.json'), JSON.stringify(glossaryData, null, 2))
 writeFileSync(join(generated, 'icons.json'), JSON.stringify(icons, null, 2))
 
 // the width, height and path of each icon, by "<pack>:<name>"

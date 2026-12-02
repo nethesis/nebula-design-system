@@ -22,6 +22,7 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faBook, faCircleXmark, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import glossary from '../generated/glossary.json'
+import { svg } from '../icon-svg'
 import { PRODUCT_LABELS, type GlossaryEntry, type Product } from '../types'
 import { REVIEW_LABELS, useReview, type ReviewState } from '../composables/useReview'
 import { useCopyLink } from '../composables/useCopyLink'
@@ -107,6 +108,10 @@ const reviewedCount = computed(
 
 const productsText = (entry: GlossaryEntry) =>
   entry.products.map((product) => PRODUCT_LABELS[product]).join(', ')
+
+// the link to a page of the site, or to a section of it
+const seeLink = ({ page, anchor }: NonNullable<GlossaryEntry['see']>[number]) =>
+  `?page=${page}${anchor ? `#${anchor}` : ''}`
 
 const LANGUAGE_NAMES = { en: 'English', it: 'Italian' } as const
 type Language = keyof typeof LANGUAGE_NAMES
@@ -255,6 +260,32 @@ onMounted(async () => {
                 {{ entry.definition }}
                 <p v-if="entry.notes" class="mt-1 text-gray-500 dark:text-gray-400">
                   {{ entry.notes }}
+                </p>
+                <p v-if="entry.see" class="mt-1 text-gray-500 dark:text-gray-400">
+                  See:
+                  <template v-for="(target, index) in entry.see" :key="seeLink(target)">
+                    <template v-if="index">, </template>
+                    <a
+                      :href="seeLink(target)"
+                      class="text-primary-700 underline dark:text-primary-500"
+                      >{{ target.section ? `${target.title}: ${target.section}` : target.title }}</a
+                    >
+                  </template>
+                </p>
+                <p v-if="entry.icons" class="mt-1 text-gray-500 dark:text-gray-400">
+                  Icons:
+                  <template v-for="(icon, index) in entry.icons" :key="icon.id">
+                    <template v-if="index">, </template>
+                    <a
+                      :href="`?page=iconography#icon-${icon.id}`"
+                      class="text-primary-700 underline dark:text-primary-500"
+                      ><FontAwesomeIcon
+                        :icon="svg(icon.pack, icon.icon)"
+                        class="me-1 inline size-3.5 align-[-0.125em]"
+                        aria-hidden="true"
+                      />{{ icon.meaning }}</a
+                    >
+                  </template>
                 </p>
               </div>
             </NeTableCell>
