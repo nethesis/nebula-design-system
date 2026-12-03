@@ -55,7 +55,8 @@ app-shell
     and the theme, and last, after a divider, *Sign out*.
     - The view: *Switch to compact view* tightens every spacing of the interface, such as
       paddings, margins and gaps, to 0.2 rem units instead of 0.25 (`--spacing`), keeping the
-      font sizes, for small screens or a scaled display. *Switch to standard view* goes back. As
+      font sizes, for small screens or a scaled display. Sizes on the same scale shrink too, such
+      as the width of the side menu and the size of icons. *Switch to standard view* goes back. As
       in My Nethesis, the choice is kept for that user in the browser.
 
 ### Page
