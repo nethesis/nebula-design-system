@@ -10,7 +10,7 @@ your own markup or build with another stack.
 
 - **Text has a contrast of at least 4.5:1** with its background, in both themes. Take its color
   from a Text token of the [Colors](?page=colors) page: the neutral, danger, warning and product
-  link tokens reach 4.5:1 on the page and card backgrounds, `Elevation/L1` and `Elevation/L0`.
+  link tokens reach 4.5:1 on the page and card backgrounds, `Elevation/L1` and `Elevation/L2 invert`.
 - **Don't dim text with opacity**, such as `text-gray-900/60` or `opacity-70`: its contrast then
   depends on the background behind it and can't be checked once for the token. Use a lighter Text
   token instead. Opacity is only for disabled controls (`disabled:opacity-50`), which WCAG doesn't

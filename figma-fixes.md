@@ -45,10 +45,12 @@ so that it agrees with this guide. Remove an item once it is done.
 - [ ] **Semantic colors** variables: 163 of the 251 tokens have no description, among them 52 of the
   56 `Icon` tokens, 30 of the 47 `Text` tokens and all the `Utility` tokens. The site and
   `colors.json` show the descriptions to designers and coding agents.
-- [ ] **Semantic colors** variables: the `Product Primary/<product>/Focus` tokens are shade 200 in
-  the dark theme, while vue-components (`dark:focus:ring-primary-300`), My Nethesis and this guide
-  (`dark:focus-visible:ring-primary-300`) use shade 300. Change them to shade 300. Until then,
-  `scripts/import-colors.mjs` writes shade 300 in `colors.json`.
+- [ ] **Semantic colors** variables: the `Product Primary/<product>/Focus` tokens move from shade
+  200 to shade 300 in the dark theme. Shade 200 is the value of the design; shade 300 is a
+  compromise with vue-components (`dark:focus:ring-primary-300`), which My Nethesis and this guide
+  (`dark:focus-visible:ring-primary-300`) follow, because changing every component is not worth it
+  now. Until the variables are updated, `scripts/import-colors.mjs` writes shade 300 in
+  `colors.json`: remove that override afterwards.
 - [ ] **Semantic colors** variables: add `Icon/Favourite hover`, Indigo/900 in the light theme
   and Indigo/300 in the dark one, the hover color of the favorite star (see the `favorite` icon),
   and give `Icon/Favourite` a description: "The favorite star, solid and outline". My Nethesis
@@ -66,11 +68,11 @@ so that it agrees with this guide. Remove an item once it is done.
 
 The [Accessibility](https://nethesis.github.io/nebula-design-system/?page=accessibility) page asks
 for text with a contrast of at least 4.5:1 (WCAG AA). These Text tokens don't reach it on the page
-and card backgrounds (`Elevation/L1` and `Elevation/L0`):
+and card backgrounds (`Elevation/L1` and `Elevation/L2 invert`):
 
-- [ ] `Text/Secondary`, dark theme: Indigo/500 is 4.5:1 on L0 and 4.0:1 on L1. Indigo/400
+- [ ] `Text/Secondary`, dark theme: Indigo/500 is 4.5:1 on L2 invert and 4.0:1 on L1. Indigo/400
   reaches 5.9:1 on L1.
-- [ ] `Text/Link/Nethesis`, light theme: Nethesis/Light blue is 3.0:1 on L0.
+- [ ] `Text/Link/Nethesis`, light theme: Nethesis/Light blue is 3.0:1 on L2 invert.
 - [ ] `Text/Placeholder`: Gray/400 is 2.5:1 on white in the light theme, Gray/500 is 4.2:1 on
   Gray/950 in the dark theme, and WCAG counts placeholders as text. Gray/500 in the light theme
   (4.8:1) would reach it; in the dark theme Gray/400 (7.9:1) is already `Text/Tertiary neutral`,
