@@ -372,7 +372,7 @@ const caption = 'mb-2 flex items-center gap-2 text-xs font-medium'
           <a
             href="#dashboard"
             :aria-label="`${card.title}: ${full.format(card.counter)}`"
-            class="focus-visible:ring-primary-500 rounded-md px-1 text-4xl font-medium text-indigo-700 focus-visible:ring-2 focus-visible:outline-none dark:text-indigo-500"
+            class="focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300 rounded-md px-1 text-4xl font-medium text-indigo-700 focus-visible:ring-2 focus-visible:outline-none dark:text-indigo-500"
           >
             <NeTooltip v-if="card.counter >= COMPACT_FROM" trigger-event="mouseenter focus" placement="auto">
               <template #trigger>
