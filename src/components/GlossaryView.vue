@@ -20,17 +20,12 @@ import {
   type NeDropdownFilterV2Option
 } from '@nethesis/vue-components'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import {
-  faBook,
-  faCheck,
-  faCircleXmark,
-  faLink,
-  faMagnifyingGlass
-} from '@fortawesome/free-solid-svg-icons'
+import { faBook, faCircleXmark, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import glossary from '../generated/glossary.json'
 import { PRODUCT_LABELS, type GlossaryEntry, type Product } from '../types'
 import { REVIEW_LABELS, useReview, type ReviewState } from '../composables/useReview'
 import { useCopyLink } from '../composables/useCopyLink'
+import CopyLinkButton from './CopyLinkButton.vue'
 import { normalize } from '../text'
 
 const entries = [...(glossary as GlossaryEntry[])].sort((a, b) => a.en.localeCompare(b.en))
@@ -227,21 +222,11 @@ onMounted(async () => {
               <div>
                 <div class="flex items-center gap-1">
                   <span class="font-medium">{{ entry.en }}</span>
-                  <NeButton
-                    kind="tertiary"
-                    size="xs"
-                    :title="copiedId === entry.id ? 'Link copied' : 'Copy link'"
+                  <CopyLinkButton
+                    :label="entry.en"
+                    :copied="copiedId === entry.id"
                     @click="copyLink(entry.id, `term-${entry.id}`)"
-                  >
-                    <FontAwesomeIcon
-                      :icon="copiedId === entry.id ? faCheck : faLink"
-                      class="size-3"
-                      aria-hidden="true"
-                    />
-                    <span class="sr-only">
-                      {{ copiedId === entry.id ? 'Link copied' : `Copy link to ${entry.en}` }}
-                    </span>
-                  </NeButton>
+                  />
                 </div>
                 <div v-if="review.enabled" class="mt-2">
                   <NeCheckbox

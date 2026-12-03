@@ -7,12 +7,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { IconDefinition, IconName, IconPack } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import {
-  faCheck,
-  faLink,
-  faMagnifyingGlass,
-  faShieldHalved
-} from '@fortawesome/free-solid-svg-icons'
+import { faMagnifyingGlass, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
 import { fas } from '@nethesis/nethesis-solid-svg-icons'
 import { fal } from '@nethesis/nethesis-light-svg-icons'
 import { fab } from '@nethesis/nethesis-brands-svg-icons'
@@ -33,6 +28,7 @@ import glossary from '../generated/glossary.json'
 import { ICON_PACKAGES, ICON_SIZES } from '../foundations'
 import { normalize } from '../text'
 import { useCopyLink } from '../composables/useCopyLink'
+import CopyLinkButton from './CopyLinkButton.vue'
 import {
   ICON_CATEGORIES,
   ICON_PACK_LABELS,
@@ -282,21 +278,11 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
               <div>
                 <div class="flex items-center gap-1">
                   <span class="font-medium">{{ entry.meaning }}</span>
-                  <NeButton
-                    kind="tertiary"
-                    size="xs"
-                    :title="copiedId === entry.id ? 'Link copied' : 'Copy link'"
+                  <CopyLinkButton
+                    :label="entry.meaning"
+                    :copied="copiedId === entry.id"
                     @click="copyLink(entry.id, `icon-${entry.id}`)"
-                  >
-                    <FontAwesomeIcon
-                      :icon="copiedId === entry.id ? faCheck : faLink"
-                      class="size-3"
-                      aria-hidden="true"
-                    />
-                    <span class="sr-only">
-                      {{ copiedId === entry.id ? 'Link copied' : `Copy link to ${entry.meaning}` }}
-                    </span>
-                  </NeButton>
+                  />
                 </div>
                 <p v-if="entry.products" class="mb-0 text-xs text-gray-500 dark:text-gray-400">
                   {{ productsText(entry) }}
@@ -401,31 +387,22 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
               :key="entry.id"
               class="flex items-center justify-center gap-1"
             >
-              <span>{{
-                entry.category === 'sidebar' && group.pack !== 'ns-light'
-                  ? `Sidebar: ${entry.meaning}`
-                  : entry.meaning
-              }}</span>
-              <!-- the same icon can appear in two packs: the copied mark is per card -->
-              <NeButton
-                kind="tertiary"
-                size="xs"
-                :title="copiedId === `${group.pack}:${entry.id}` ? 'Link copied' : 'Copy link'"
-                @click="copyLink(`${group.pack}:${entry.id}`, `icon-${entry.id}`)"
+              <!-- the meaning leads to its entry in the table, the button copies the link -->
+              <a
+                :href="`#icon-${entry.id}`"
+                class="text-primary-700 underline dark:text-primary-500"
+                >{{
+                  entry.category === 'sidebar' && group.pack !== 'ns-light'
+                    ? `Sidebar: ${entry.meaning}`
+                    : entry.meaning
+                }}</a
               >
-                <FontAwesomeIcon
-                  :icon="copiedId === `${group.pack}:${entry.id}` ? faCheck : faLink"
-                  class="size-3"
-                  aria-hidden="true"
-                />
-                <span class="sr-only">
-                  {{
-                    copiedId === `${group.pack}:${entry.id}`
-                      ? 'Link copied'
-                      : `Copy link to ${entry.meaning}`
-                  }}
-                </span>
-              </NeButton>
+              <!-- the same icon can appear in two packs: the copied mark is per card -->
+              <CopyLinkButton
+                :label="entry.meaning"
+                :copied="copiedId === `${group.pack}:${entry.id}`"
+                @click="copyLink(`${group.pack}:${entry.id}`, `icon-${entry.id}`)"
+              />
             </li>
           </ul>
           <span v-else class="text-xs text-gray-500 italic dark:text-gray-400">No meaning yet</span>

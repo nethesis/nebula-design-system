@@ -97,8 +97,22 @@
   meaning: Copy to clipboard
   icon: copy
   category: actions
-  use: Copy a value, such as a key or a link, to the clipboard.
-  notFor: Duplicating an object.
+  use: >-
+    Copy a value shown on the screen to the clipboard, such as a key, or a URL in a field.
+  notFor: >-
+    Duplicating an object, or copying the link to an object or a section that does not show
+    it, which uses link.
+
+- id: copy-link
+  meaning: Copy link
+  icon: link
+  category: actions
+  use: >-
+    Copy to the clipboard the link to an object or a section, such as a term or the heading of a
+    page, without showing the link: an icon button next to its name, with the Copy link tooltip.
+    After the copy, the icon becomes check for 2 seconds and the tooltip Link copied.
+  notFor: A value shown on the screen, such as a URL in a field, which uses copy.
+  avoid: [hashtag, copy]
 
 - id: download
   meaning: Download
