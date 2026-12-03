@@ -21,9 +21,11 @@ application, such as an expired session, needs no message of its own.
   the focus away from the sort button that started the load. Show only refreshes that take more
   than 500 ms: a quicker one ends before anyone needs to be told.
   - **A table**: an indeterminate `NeProgressBar` of size `sm` over the top border of the table,
-    out of the layout, so that showing it never moves the table or its toolbar, with `Updating…`
-    as text for screen readers only. It fades in after 500 ms; it has no text to read, so it
-    needs no minimum time on screen.
+    out of the layout, so that showing it never moves the table or its toolbar. `NeProgressBar`
+    has no role of its own: put `Updating…`, for screen readers only (`sr-only`), in an element
+    with `role="status"` that is always in the page, so that screen readers announce the text
+    when it appears. The bar fades in after 500 ms; it has no text to read, so it needs no
+    minimum time on screen.
   - **Other content**, such as a timeline or a grid of cards: a small `NeSpinner` with
     `Updating…` next to the toolbar or the title. It appears after 500 ms and, once shown, stays
     at least 500 ms: a quicker one would only flash, too fast to read.
