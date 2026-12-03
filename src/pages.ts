@@ -129,7 +129,7 @@ export const PAGE_GROUPS: PageGroup[] = [
         id: 'accessibility',
         title: 'Accessibility',
         description:
-          'The choices that Nebula makes to meet WCAG: contrast, color, keyboard, focus and screen readers.',
+          'The choices that Nebula makes to meet WCAG: contrast, color, keyboard, focus, pointer and touch, and screen readers.',
         icon: faUniversalAccess,
         component: defineAsyncComponent(() => import('./components/AccessibilityView.vue'))
       },

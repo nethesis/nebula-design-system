@@ -244,7 +244,7 @@ The pages of the site (${SITE}) are built in the browser. Read these files inste
 - [Writing guidelines](writing-guidelines.md): how to write interface text, from voice and tone to buttons, forms, table filters, empty states, modals and notifications, numbers and dates, and text ready for translation (parameters, links to other labels)
 - [Glossary](glossary.json): approved terms, Italian translations and terms to avoid
 - [Icons](icons.json): which icon to use for each meaning, and the icons to avoid
-- [Accessibility](accessibility.md): the choices Nebula makes to meet WCAG, for contrast, color, keyboard, focus and screen readers
+- [Accessibility](accessibility.md): the choices Nebula makes to meet WCAG, for contrast, color, keyboard, focus, pointer and touch (target size), and screen readers
 - [Loading and errors](loading-and-errors.md): how a page shows loading, errors, empty lists and the state of an action
 - [Layout](layout.md): where the parts of a page go: the app shell with the side menu and the top bar, the breadcrumb of detail pages, the page header, the buttons of cards and dialogs, dashboards of cards, forms and the notifications about a field, the pagination of tables, small screens, toasts
 
