@@ -90,20 +90,33 @@ test('llms.txt lists only published files', () => {
   }
 })
 
+// a link to a published file, with an anchor of one of the pages in it
+function assertFileLink(target, anchor) {
+  assert.ok(Object.hasOwn(SOURCES, target), target)
+  if (!anchor) return
+  const pages = Object.keys(PAGE_FILES).filter((id) => PAGE_FILES[id] === target)
+  assert.ok(pages.some((id) => ANCHORS[id].anchors.includes(anchor)), `${target}#${anchor}`)
+}
+
 for (const name of Object.keys(files).filter((name) => name.endsWith('.md'))) {
   test(`${name} links only published files and their anchors`, () => {
     assert.ok(!files[name].includes('](?page='), 'links to a page built in the browser')
     for (const [, target, anchor] of files[name].matchAll(/\]\(([a-z-]+\.(?:md|json))(?:#([^)]+))?\)/g)) {
-      assert.ok(Object.hasOwn(SOURCES, target), target)
-      if (!anchor) continue
-      const pages = Object.keys(PAGE_FILES).filter((id) => PAGE_FILES[id] === target)
-      assert.ok(
-        pages.some((id) => ANCHORS[id].anchors.includes(anchor)),
-        `${target}#${anchor}`
-      )
+      assertFileLink(target, anchor)
     }
   })
 }
+
+test('the see and icons links of glossary.json point to published files', () => {
+  const links = data['glossary.json'].terms.flatMap((term) =>
+    [...(term.see ?? []), ...(term.icons ?? [])].map(({ link }) => link)
+  )
+  assert.ok(links.length > 0)
+  for (const link of links) {
+    const [target, anchor] = link.split('#')
+    assertFileLink(target, anchor)
+  }
+})
 
 // every string of a JSON file that is a URL of the site
 function siteLinks(value) {

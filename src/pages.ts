@@ -19,13 +19,14 @@ import {
 import IntroductionView from './components/IntroductionView.vue'
 import GuidelinesView from './components/GuidelinesView.vue'
 import GlossaryView from './components/GlossaryView.vue'
+import { PAGE_TEXTS, type PageId } from './page-texts'
 
 // The pages of the site, grouped as in the sidebar. The foundations pages
 // are loaded when opened, to keep the first download small. The page id is the value
 // of the ?page= query parameter; the first page is the home page.
 
 export type Page = {
-  id: string
+  id: PageId
   title: string
   // the sidebar label, when shorter than the title
   navLabel?: string
@@ -46,9 +47,8 @@ export const PAGE_GROUPS: PageGroup[] = [
     pages: [
       {
         id: 'introduction',
-        title: 'Nebula Design System',
+        ...PAGE_TEXTS['introduction'],
         navLabel: 'Introduction',
-        description: 'Rules, components and designs for the user interfaces of Nethesis products.',
         icon: faHouse,
         component: IntroductionView
       }
@@ -59,18 +59,14 @@ export const PAGE_GROUPS: PageGroup[] = [
     pages: [
       {
         id: 'writing-guidelines',
-        title: 'Writing guidelines',
+        ...PAGE_TEXTS['writing-guidelines'],
         navLabel: 'Guidelines',
-        description:
-          'How to write the text of user interfaces: voice and tone, capitalization and punctuation, the text of buttons, forms, table filters, empty states, modals and notifications, numbers and dates, and text ready for translation.',
         icon: faPenNib,
         component: GuidelinesView
       },
       {
         id: 'glossary',
-        title: 'Glossary',
-        description:
-          'Approved terms, with their Italian translations and the terms to avoid.',
+        ...PAGE_TEXTS['glossary'],
         icon: faBook,
         component: GlossaryView
       }
@@ -82,62 +78,49 @@ export const PAGE_GROUPS: PageGroup[] = [
     pages: [
       {
         id: 'colors',
-        title: 'Colors',
-        description:
-          'The color tokens of Nethesis user interfaces, for the light and the dark theme, and the palettes they come from.',
+        ...PAGE_TEXTS['colors'],
         icon: faPalette,
         component: defineAsyncComponent(() => import('./components/ColorsView.vue'))
       },
       {
         id: 'typography',
-        title: 'Typography',
-        description: 'The typeface, the sizes and the text styles of Nethesis user interfaces.',
+        ...PAGE_TEXTS['typography'],
         icon: faFont,
         component: defineAsyncComponent(() => import('./components/TypographyView.vue'))
       },
       {
         id: 'iconography',
-        title: 'Iconography',
-        description:
-          'The icon library, the styles and sizes of icons, and the Nethesis custom icons.',
+        ...PAGE_TEXTS['iconography'],
         icon: faIcons,
         component: defineAsyncComponent(() => import('./components/IconographyView.vue'))
       },
       {
         id: 'spacing-and-border',
-        title: 'Spacing and border',
-        description: 'The spacing scale, the border radius and width, and the focus ring.',
+        ...PAGE_TEXTS['spacing-and-border'],
         icon: faRulerCombined,
         component: defineAsyncComponent(() => import('./components/SpacingView.vue'))
       },
       {
         id: 'elevation-and-shadow',
-        title: 'Elevation and shadow',
-        description: 'Surface levels and shadows that give depth to the interface.',
+        ...PAGE_TEXTS['elevation-and-shadow'],
         icon: faLayerGroup,
         component: defineAsyncComponent(() => import('./components/ElevationView.vue'))
       },
       {
         id: 'layout',
-        title: 'Layout',
-        description:
-          'Where the parts of a page go: the app shell with the side menu and the top bar, the breadcrumb of detail pages, the page header, the buttons of cards and dialogs, dashboards of cards, forms and the notifications about a field, the pagination of tables, small screens, toasts.',
+        ...PAGE_TEXTS['layout'],
         icon: faTableColumns,
         component: defineAsyncComponent(() => import('./components/LayoutView.vue'))
       },
       {
         id: 'accessibility',
-        title: 'Accessibility',
-        description:
-          'The choices that Nebula makes to meet WCAG: contrast, color, keyboard, focus, pointer and touch, and screen readers.',
+        ...PAGE_TEXTS['accessibility'],
         icon: faUniversalAccess,
         component: defineAsyncComponent(() => import('./components/AccessibilityView.vue'))
       },
       {
         id: 'loading-and-errors',
-        title: 'Loading and errors',
-        description:
-          'How a page shows that its data is loading, could not be loaded or is empty, and the state of an action.',
+        ...PAGE_TEXTS['loading-and-errors'],
         icon: faSpinner,
         component: defineAsyncComponent(() => import('./components/LoadingAndErrorsView.vue'))
       }

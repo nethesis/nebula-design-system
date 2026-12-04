@@ -590,7 +590,7 @@
 </termEntry>
 <termEntry id="create">
 <descrip>Make a new object that did not exist before, such as a user, a group or a firewall rule.</descrip>
-<descrip type="Usage note">Name the object in the button that starts the action: &quot;Create user&quot;. The button that confirms it, at the end of the drawer, is only &quot;Create&quot;. Use &quot;Add&quot; when the object already exists and is only associated with another one.</descrip>
+<descrip type="Usage note">Use &quot;Add&quot; when the object already exists and is only associated with another one.</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Create</term>
@@ -672,7 +672,7 @@
 </termEntry>
 <termEntry id="delete">
 <descrip>Delete an object, such as a contact, a firewall rule or a user.</descrip>
-<descrip type="Usage note">Use &quot;Remove&quot; when the object only leaves a list or an association and still exists, for example a user removed from a group. For applications, use &quot;Uninstall&quot;. When the deletion has consequences beyond the object itself, ask for confirmation first: see Delete confirmation in the guidelines. In My Nethesis, &quot;Delete&quot; is a soft delete: the object is kept, marked as deleted, and can be restored; &quot;Destroy&quot; deletes it for good. &quot;Archive&quot; is avoided only as an action on an object: it stays right for a file, such as a backup archive.</descrip>
+<descrip type="Usage note">Use &quot;Remove&quot; when the object only leaves a list or an association and still exists, for example a user removed from a group. For applications, use &quot;Uninstall&quot;. When the deletion has consequences beyond the object itself, ask for confirmation first. In My Nethesis, &quot;Delete&quot; is a soft delete: the object is kept, marked as deleted, and can be restored; &quot;Destroy&quot; deletes it for good. &quot;Archive&quot; is avoided only as an action on an object: it stays right for a file, such as a backup archive.</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Delete</term>
@@ -1008,7 +1008,7 @@
 </termEntry>
 <termEntry id="clear">
 <descrip>Empty a search field, a selection or a filter.</descrip>
-<descrip type="Usage note">&quot;Clear&quot; empties values; &quot;Reset&quot; brings them back to their defaults. For filters, use &quot;Clear selection&quot; (&quot;Azzera selezione&quot;) only inside a single dropdown filter that has nothing selected by default, &quot;Clear filter&quot; (&quot;Azzera filtro&quot;) when the only filter of a table or a collection is a text filter, and &quot;Reset&quot; in every other case: see the Table filters guidelines. The clear button of a search field is &quot;Clear search&quot; (&quot;Azzera ricerca&quot;).</descrip>
+<descrip type="Usage note">&quot;Clear&quot; empties values; &quot;Reset&quot; brings them back to their defaults. Filters use one or the other.</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Clear</term>
@@ -1195,7 +1195,7 @@
 </termEntry>
 <termEntry id="cancel">
 <descrip>Abandon an unfinished action, such as a form or a confirmation, without saving anything.</descrip>
-<descrip type="Usage note">In Italian &quot;Cancella&quot; means delete, so it would suggest that data is lost. To dismiss information with no pending changes, use &quot;Close&quot; (&quot;Chiudi&quot;): see Buttons and actions in the guidelines.</descrip>
+<descrip type="Usage note">In Italian &quot;Cancella&quot; means delete, so it would suggest that data is lost. To dismiss information with no pending changes, use &quot;Close&quot; (&quot;Chiudi&quot;).</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Cancel</term>
@@ -1222,7 +1222,7 @@
 </termEntry>
 <termEntry id="details">
 <descrip>The button that opens the page of an object, in a table row or a card.</descrip>
-<descrip type="Usage note">An exception to the verb rule for buttons, for brevity: always with the eye icon, and with the object name for screen readers. &quot;Show details&quot; is for content that opens in place.</descrip>
+<descrip type="Usage note">&quot;Show details&quot; is for content that opens in place.</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Details</term>
