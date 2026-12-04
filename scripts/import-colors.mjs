@@ -48,8 +48,21 @@ const rename = (name) => {
   return name
 }
 
-const semantic = raw.semantic.map(([figmaName, lightRef, lightHex, darkRef, darkHex, description]) => {
+// Compromise with vue-components, which use shade 300 for the focus ring in the
+// dark theme: the Product Primary/<product>/Focus tokens take shade 300 instead
+// of the 200 of Figma. Remove this override once the Figma variables move to 300
+// (see figma-fixes.md).
+const primitiveHex = new Map(primitives.map((p) => [p.name, p.hex]))
+const darkFocusShade = (name, ref, hex) => {
+  const shade200 = /^Primitive:([A-Za-z]+)\/200$/.exec(ref ?? '')
+  if (!/^Product Primary\/[^/]+\/Focus$/.test(name) || !shade200) return [ref, hex]
+  const shade300 = `${shade200[1]}/300`
+  return [`Primitive:${shade300}`, primitiveHex.get(shade300) ?? hex]
+}
+
+const semantic = raw.semantic.map(([figmaName, lightRef, lightHex, figmaDarkRef, figmaDarkHex, description]) => {
   const name = rename(figmaName)
+  const [darkRef, darkHex] = darkFocusShade(name, figmaDarkRef, figmaDarkHex)
   for (const hex of [lightHex, darkHex]) {
     if (!HEX.test(hex)) errors.push(`${name}: invalid color ${hex}`)
   }

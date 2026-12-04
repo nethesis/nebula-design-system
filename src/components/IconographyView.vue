@@ -7,12 +7,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { IconDefinition, IconName, IconPack } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import {
-  faCheck,
-  faLink,
-  faMagnifyingGlass,
-  faShieldHalved
-} from '@fortawesome/free-solid-svg-icons'
+import { faMagnifyingGlass, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
 import { fas } from '@nethesis/nethesis-solid-svg-icons'
 import { fal } from '@nethesis/nethesis-light-svg-icons'
 import { fab } from '@nethesis/nethesis-brands-svg-icons'
@@ -33,6 +28,7 @@ import glossary from '../generated/glossary.json'
 import { ICON_PACKAGES, ICON_SIZES } from '../foundations'
 import { normalize } from '../text'
 import { useCopyLink } from '../composables/useCopyLink'
+import CopyLinkButton from './CopyLinkButton.vue'
 import {
   ICON_CATEGORIES,
   ICON_PACK_LABELS,
@@ -131,7 +127,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', readHash))
 const customMeanings = new Map<string, IconEntry[]>()
 for (const entry of entries) {
   const keys = [`${entry.pack}:${entry.icon}`]
-  if (entry.category === 'sidebar') keys.push(`ns-light:${entry.icon}`)
+  if (entry.light) keys.push(`ns-light:${entry.icon}`)
   for (const key of keys) customMeanings.set(key, [...(customMeanings.get(key) ?? []), entry])
 }
 
@@ -194,8 +190,9 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
         />
         <p class="mb-1 font-medium text-gray-900 dark:text-gray-50">Light</p>
         <p class="mb-0">
-          Only for custom icons, and only for the inactive sections of the main sidebar. The active
-          section shows the Solid version of the same icon.
+          Only for custom icons, and only where the meaning says so: the inactive sections of the
+          main sidebar, whose active section shows the Solid version of the same icon, and the
+          outline star of an object that is not a favorite.
         </p>
       </div>
     </div>
@@ -281,21 +278,11 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
               <div>
                 <div class="flex items-center gap-1">
                   <span class="font-medium">{{ entry.meaning }}</span>
-                  <NeButton
-                    kind="tertiary"
-                    size="xs"
-                    :title="copiedId === entry.id ? 'Link copied' : 'Copy link'"
+                  <CopyLinkButton
+                    :label="entry.meaning"
+                    :copied="copiedId === entry.id"
                     @click="copyLink(entry.id, `icon-${entry.id}`)"
-                  >
-                    <FontAwesomeIcon
-                      :icon="copiedId === entry.id ? faCheck : faLink"
-                      class="size-3"
-                      aria-hidden="true"
-                    />
-                    <span class="sr-only">
-                      {{ copiedId === entry.id ? 'Link copied' : `Copy link to ${entry.meaning}` }}
-                    </span>
-                  </NeButton>
+                  />
                 </div>
                 <p v-if="entry.products" class="mb-0 text-xs text-gray-500 dark:text-gray-400">
                   {{ productsText(entry) }}
@@ -305,7 +292,7 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
             <NeTableCell data-label="Icon">
               <div class="flex items-center gap-3">
                 <FontAwesomeIcon
-                  v-if="entry.category === 'sidebar'"
+                  v-if="entry.light"
                   :icon="svg('ns-light', entry.icon)"
                   class="size-5 text-gray-900 dark:text-gray-50"
                   aria-hidden="true"
@@ -319,7 +306,7 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
                   <code class="whitespace-nowrap">{{ entry.icon }}</code>
                   <p class="mb-0 text-xs text-gray-500 dark:text-gray-400">
                     {{
-                      entry.category === 'sidebar'
+                      entry.light
                         ? `${ICON_PACK_LABELS['ns-light']} and ${ICON_PACK_LABELS[entry.pack]}`
                         : ICON_PACK_LABELS[entry.pack]
                     }}
@@ -395,7 +382,12 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
             v-if="customMeanings.has(`${group.pack}:${item.name}`)"
             class="mb-0 flex flex-col gap-1 text-xs"
           >
-            <li v-for="entry in customMeanings.get(`${group.pack}:${item.name}`)" :key="entry.id">
+            <li
+              v-for="entry in customMeanings.get(`${group.pack}:${item.name}`)"
+              :key="entry.id"
+              class="flex items-center justify-center gap-1"
+            >
+              <!-- the meaning leads to its entry in the table, the button copies the link -->
               <a
                 :href="`#icon-${entry.id}`"
                 class="text-primary-700 underline dark:text-primary-500"
@@ -405,6 +397,12 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
                     : entry.meaning
                 }}</a
               >
+              <!-- the same icon can appear in two packs: the copied mark is per card -->
+              <CopyLinkButton
+                :label="entry.meaning"
+                :copied="copiedId === `${group.pack}:${entry.id}`"
+                @click="copyLink(`${group.pack}:${entry.id}`, `icon-${entry.id}`)"
+              />
             </li>
           </ul>
           <span v-else class="text-xs text-gray-500 italic dark:text-gray-400">No meaning yet</span>

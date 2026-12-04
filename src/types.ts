@@ -53,6 +53,9 @@ export type IconEntry = {
   glossary?: string[]
   products?: Product[]
   notes?: string
+  // the entry also uses the ns-light icon of the same name; always true in the
+  // sidebar category
+  light?: boolean
 }
 
 export const ICON_CATEGORIES: { id: IconCategory; title: string; description: string }[] = [
@@ -73,7 +76,8 @@ export const ICON_CATEGORIES: { id: IconCategory; title: string; description: st
   {
     id: 'objects',
     title: 'Nethesis objects',
-    description: 'Objects and actions that only a Nethesis custom icon represents.'
+    description:
+      'Objects of the products, such as the objects created by the user, and actions that only a Nethesis custom icon represents.'
   },
   { id: 'brands', title: 'Brands', description: 'Logos of other companies and services.' }
 ]
