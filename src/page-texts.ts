@@ -46,7 +46,7 @@ export const PAGE_TEXTS = {
   layout: {
     title: 'Layout',
     description:
-      'Where the parts of a page go: the app shell with the side menu and the top bar, the breadcrumb of detail pages, the page header, the buttons of cards and dialogs, dashboards of cards, forms and the notifications about a field, the pagination of tables, small screens, toasts.'
+      'Where the parts of a page go: the app shell with the side menu and the top bar, the breadcrumb of detail pages, the page header, the buttons of cards and dialogs, dashboards of cards, forms and the notifications about a field, the order of the filters and the pagination of tables, small screens, toasts.'
   },
   accessibility: {
     title: 'Accessibility',
