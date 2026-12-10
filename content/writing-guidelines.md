@@ -122,7 +122,7 @@ A label is usually a verb and an object, but a few labels are shorter because th
 | Row or card | Details | View, See details, View details |
 | Menu of a row or a card | Edit, Delete | Edit user, Delete user |
 
-Icon buttons need a tooltip, and screen readers read the same text. Describe the action, not the icon: a short verb phrase, naming the item when the context doesn't, with no final period.
+Icon buttons need a tooltip, and screen readers read the same text. Describe the action, not the icon: a short verb phrase, naming the item when the context doesn't, with no final period. Common icon buttons, whose icon is clear wherever it appears, need no tooltip, only the text for screen readers: the menu of a row or a card (ellipsis), the chevron that opens a menu or expands a section, and the X that closes a modal, a drawer or a notification.
 
 | Do | Don't |
 | --- | --- |

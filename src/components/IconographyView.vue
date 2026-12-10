@@ -151,7 +151,8 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
     ><code>{{ PACKAGES }}</code></pre>
     <p>
       An icon next to a text label is decorative: hide it from screen readers with
-      <code>aria-hidden="true"</code>. An icon without text needs a label and a tooltip, as the
+      <code>aria-hidden="true"</code>. An icon without text needs a label, and a tooltip unless it is
+      a common icon button, as the
       <a
         href="?page=writing-guidelines#buttons-and-actions"
         class="text-primary-700 underline dark:text-primary-500"
