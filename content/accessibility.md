@@ -66,7 +66,7 @@ your own markup or build with another stack.
 
 - **Every form field has a visible label**, linked to the field: the `label` prop of the `Ne*`
   input components. A placeholder is never a label.
-- **An icon button has an accessible name** that matches its tooltip, as in
+- **An icon button has an accessible name** that matches its tooltip, when it has one, as in
   [Buttons and actions](?page=writing-guidelines#buttons-and-actions). An icon next to a text is
   decoration: hide it from screen readers with `aria-hidden="true"`.
 - **An icon whose tooltip shows data**, such as the notes of an object, is named after what it

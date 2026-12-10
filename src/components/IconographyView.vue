@@ -5,7 +5,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import type { IconDefinition, IconName, IconPack } from '@fortawesome/fontawesome-svg-core'
+import type { IconDefinition, IconPack } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faMagnifyingGlass, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
 import { fas } from '@nethesis/nethesis-solid-svg-icons'
@@ -23,7 +23,7 @@ import {
   NeTextInput
 } from '@nethesis/vue-components'
 import iconEntries from '../generated/icons.json'
-import iconSvgs from '../generated/icon-svgs.json'
+import { svg } from '../icon-svg'
 import glossary from '../generated/glossary.json'
 import { ICON_PACKAGES, ICON_SIZES } from '../foundations'
 import { normalize } from '../text'
@@ -71,13 +71,6 @@ const CUSTOM_ICONS = [
 const entries = iconEntries as IconEntry[]
 const glossaryTerms = new Map((glossary as GlossaryEntry[]).map((term) => [term.id, term.en]))
 
-// the icons are generated with their paths, so the page does not load the
-// whole Font Awesome pack
-const svgs: Record<string, { width: number; height: number; path: string }> = iconSvgs
-function svg(pack: string, name: string): IconDefinition {
-  const { width, height, path } = svgs[`${pack}:${name}`]
-  return { prefix: 'fas', iconName: name as IconName, icon: [width, height, [], '', path] }
-}
 
 const textFilter = ref('')
 
@@ -158,7 +151,8 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
     ><code>{{ PACKAGES }}</code></pre>
     <p>
       An icon next to a text label is decorative: hide it from screen readers with
-      <code>aria-hidden="true"</code>. An icon without text needs a label and a tooltip, as the
+      <code>aria-hidden="true"</code>. An icon without text needs a label, and a tooltip unless it is
+      a common icon button, as the
       <a
         href="?page=writing-guidelines#buttons-and-actions"
         class="text-primary-700 underline dark:text-primary-500"

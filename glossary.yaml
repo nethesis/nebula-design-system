@@ -15,6 +15,9 @@
 #   avoid.en        English words not to use for this concept
 #   avoid.it        Italian translations not to use (forbidden on Weblate)
 #   notes           optional: how to write it (examples, exceptions, Italian specifics)
+#   see             optional: the pages of the site with more on the term, as
+#                   page or page#section, such as writing-guidelines#buttons-and-actions.
+#                   The icons that name the term in icons.yaml are linked by themselves.
 #
 # Example:
 #
@@ -259,9 +262,8 @@
   avoid:
     en: [New, Add]
   notes: >-
-    Name the object in the button that starts the action: "Create user". The button that
-    confirms it, at the end of the drawer, is only "Create". Use "Add" when the object already
-    exists and is only associated with another one.
+    Use "Add" when the object already exists and is only associated with another one.
+  see: [writing-guidelines#buttons-and-actions]
 
 - id: add
   en: Add
@@ -305,10 +307,12 @@
   notes: >-
     Use "Remove" when the object only leaves a list or an association and still exists, for
     example a user removed from a group. For applications, use "Uninstall". When the deletion
-    has consequences beyond the object itself, ask for confirmation first: see Delete confirmation
-    in the guidelines. In My Nethesis, "Delete" is a soft delete: the object is kept, marked as
+    has consequences beyond the object itself, ask for confirmation first. In My Nethesis, "Delete" is a soft delete: the object is kept, marked as
     deleted, and can be restored; "Destroy" deletes it for good. "Archive" is avoided only as an action on an object: it
     stays right for a file, such as a backup archive.
+  see:
+    - writing-guidelines#delete-confirmation
+    - writing-guidelines#delete-and-destroy-confirmation
 
 - id: remove
   en: Remove
@@ -353,6 +357,7 @@
     Only in products where "Delete" is a soft delete, which keeps the object so that it can be
     restored, today My Nethesis. Elsewhere, "Delete" is already permanent: use it instead.
     "Destroy user" ("Distruggi utente"), "User destroyed" ("Utente distrutto").
+  see: [writing-guidelines#delete-and-destroy-confirmation]
 
 - id: suspend
   en: Suspend
@@ -428,11 +433,9 @@
   avoid:
     it: [Pulisci, Svuota, Cancella]
   notes: >-
-    "Clear" empties values; "Reset" brings them back to their defaults. For filters, use "Clear
-    selection" ("Azzera selezione") only inside a single dropdown filter that has nothing
-    selected by default, "Clear filter" ("Azzera filtro") when the only filter of a table or a
-    collection is a text filter, and "Reset" in every other case: see the Table filters
-    guidelines. The clear button of a search field is "Clear search" ("Azzera ricerca").
+    "Clear" empties values; "Reset" brings them back to their defaults. Filters use one or the
+    other.
+  see: [writing-guidelines#table-filters]
 
 - id: reset
   en: Reset
@@ -444,6 +447,7 @@
   notes: >-
     "Reset filters" ("Reimposta filtri"), "Reset selection" ("Reimposta selezione"), "Reset
     password" ("Reimposta password"). In Italian, "Ripristina" is for restoring a backup.
+  see: [writing-guidelines#table-filters]
 
 - id: compact-view
   en: Compact view
@@ -458,6 +462,7 @@
   notes: >-
     Menu items: "Switch to compact view" ("Passa alla vista compatta") and "Switch to standard
     view" ("Passa alla vista standard").
+  see: [layout#top-bar]
 
 - id: refresh
   en: Refresh
@@ -472,6 +477,7 @@
   notes: >-
     When there is room, name what is refreshed: "Refresh data" ("Aggiorna dati"), "Refresh
     table" ("Aggiorna tabella"). For the whole page, use "Reload".
+  see: [loading-and-errors#loading]
 
 - id: reload
   en: Reload
@@ -497,8 +503,8 @@
     it: [Cancella]
   notes: >-
     In Italian "Cancella" means delete, so it would suggest that data is lost. To dismiss
-    information with no pending changes, use "Close" ("Chiudi"): see Buttons and actions in the
-    guidelines.
+    information with no pending changes, use "Close" ("Chiudi").
+  see: [writing-guidelines#buttons-and-actions]
 
 - id: details
   en: Details
@@ -509,8 +515,8 @@
     en: [View, See details, View details]
     it: [Visualizza]
   notes: >-
-    An exception to the verb rule for buttons, for brevity: always with the eye icon, and with the
-    object name for screen readers. "Show details" is for content that opens in place.
+    "Show details" is for content that opens in place.
+  see: [writing-guidelines#buttons-and-actions]
 
 - id: show
   en: Show
@@ -523,6 +529,7 @@
   notes: >-
     Its opposite is "Hide" ("Nascondi"). "Show more" ("Mostra di più"), "Show password" ("Mostra
     password"). To open the page of an object, use "Details"; to open another page, use "Go to".
+  see: [writing-guidelines#buttons-and-actions]
 
 - id: hide
   en: Hide

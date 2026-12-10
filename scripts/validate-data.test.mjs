@@ -40,6 +40,15 @@ test('valid entries pass', () => {
     []
   )
   assert.deepEqual(icons(icon, { ...icon, id: 'create', icon: 'circle-plus', glossary: ['create'] }), [])
+  assert.deepEqual(
+    validateGlossary([{ ...term, see: ['writing-guidelines#buttons-and-actions', 'colors'] }], {
+      pageAnchors: new Map([
+        ['writing-guidelines', new Set(['buttons-and-actions'])],
+        ['colors', null]
+      ])
+    }),
+    []
+  )
 })
 
 // each case: the entry, then a text the error must contain
@@ -58,7 +67,9 @@ const glossaryCases = {
   'avoid as a list': [{ ...term, avoid: ['Add'] }, 'avoid must have en, it or both'],
   'avoid with another language': [{ ...term, avoid: { fr: ['Créer'] } }, 'only en and it'],
   'avoid.en not a list': [{ ...term, avoid: { en: 'Add' } }, 'avoid.en must be a non-empty list'],
-  'preferred and avoided': [{ ...term, avoid: { it: ['Crea'] } }, 'both preferred and avoided']
+  'preferred and avoided': [{ ...term, avoid: { it: ['Crea'] } }, 'both preferred and avoided'],
+  'see as a text': [{ ...term, see: 'layout' }, 'see must be a non-empty list'],
+  'see an unknown page': [{ ...term, see: ['shapes'] }, 'no page "shapes"']
 }
 for (const [name, [entry, message]] of Object.entries(glossaryCases)) {
   test(`glossary: ${name} is rejected`, () => {
@@ -66,6 +77,13 @@ for (const [name, [entry, message]] of Object.entries(glossaryCases)) {
     assert.ok(errors.some((error) => error.includes(message)), errors.join('\n') || 'no errors')
   })
 }
+
+test('glossary: see an unknown section of a page is rejected', () => {
+  const errors = validateGlossary([{ ...term, see: ['writing-guidelines#forms'] }], {
+    pageAnchors: new Map([['writing-guidelines', new Set(['buttons-and-actions'])]])
+  })
+  assert.ok(errors.some((error) => error.includes('no section "forms"')), errors.join('\n'))
+})
 
 test('glossary: duplicate ids and terms are rejected', () => {
   assert.ok(validateGlossary([term, term]).some((error) => error.includes('duplicate id')))

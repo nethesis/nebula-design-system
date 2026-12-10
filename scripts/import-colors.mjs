@@ -60,8 +60,54 @@ const darkFocusShade = (name, ref, hex) => {
   return [`Primitive:${shade300}`, primitiveHex.get(shade300) ?? hex]
 }
 
-const semantic = raw.semantic.map(([figmaName, lightRef, lightHex, figmaDarkRef, figmaDarkHex, description]) => {
+// Descriptions fixed here until the Figma file is fixed (see figma-fixes.md):
+// each rule replaces a description copied from another token, only while
+// Figma still has that copy, so a fix in Figma wins. An empty text drops a
+// description whose meaning is not known yet.
+const SURFACE_COPY = 'Icons or content not text'
+const DESCRIPTION_FIXES = [
+  [/^Product Primary\/([^/]+)\/Favicon$/, /^Focus /, (product) => `The favicon of ${product}`],
+  [/^Product Primary\/[^/]+\/Placeholder$/, /^Focus /, () => ''],
+  [/^Product Primary\/My Nethesis\/Logo$/, /^Focus /, () => 'The My Nethesis logo'],
+  [/^Product Primary\/My Nethesis\//, /NethService/, (description) => description.replace('NethService', 'My Nethesis')],
+  [/^Text\/Danger$/, /rose background/, () => 'Danger and error text'],
+  [/^Text\/Warning$/, /rose background/, () => 'Warning text'],
+  [/^Elevation\/L0$/, /S0/, () => 'The sidebar and the top bar'],
+  [/^Elevation\/L1$/, /\(es: /, () => 'The page and the drawer'],
+  [/^Elevation\/L2$/, /S0/, () => 'Content on an L1 surface'],
+  [/^Elevation\/L2 invert$/, /S0/, () => 'Content that stands out on an L1 surface, with the L0 color'],
+  [/^Elevation\/L3$/, /S0/, () => 'Content on an L2 surface'],
+  [/^Elevation\/L4$/, /S0/, () => 'Content on an L3 surface'],
+  [/^Border\/Ring\/Error-focus$/, /InlineNotification/, () => 'Ring of an input with an error'],
+  [/^Border\/Ring\/Toast$/, /InlineNotification/, () => 'Ring of a toast notification'],
+  [/^Border\/Accent\//, /InlineNotification/, () => ''],
+  [/^Surface\/Background\/Progress bar$/, SURFACE_COPY, () => 'Track of a progress bar'],
+  [/^Surface\/Rounded icon\//, SURFACE_COPY, () => 'Background of a rounded icon'],
+  [/^Surface\/Phone island\/Background$/, SURFACE_COPY, () => 'Background of the phone island'],
+  [/^Surface\/Phone island\/Sidebar$/, SURFACE_COPY, () => 'Sidebar of the phone island'],
+  [/^Surface\/Phone island\/Sidebar hover$/, SURFACE_COPY, () => 'Sidebar of the phone island on hover'],
+  [/^Surface\/Toggle\/Switch$/, SURFACE_COPY, () => 'Knob of a toggle'],
+  [/^Surface\/Toggle\/Background disabled$/, SURFACE_COPY, () => 'Background of a disabled toggle'],
+  [/^Surface\/Skeleton$/, SURFACE_COPY, () => 'Skeleton placeholder of content that is loading'],
+  [/^Surface\/Scrollbar$/, SURFACE_COPY, () => 'Thumb of a scrollbar'],
+  [/^Surface\/Scrollbar bg$/, SURFACE_COPY, () => 'Track of a scrollbar'],
+  [/^Surface\//, SURFACE_COPY, () => ''],
+  [/^Text\/Calls and status\/(.+?)( on L2)?$/, SURFACE_COPY, (status, onL2) =>
+    `Text of the ${status.toLowerCase()} status${onL2 ? ' on an L2 surface' : ''}`]
+]
+const fixDescription = (name, description) => {
+  for (const [token, copy, fix] of DESCRIPTION_FIXES) {
+    const match = token.exec(name)
+    const copied = typeof copy === 'string' ? description === copy : copy.test(description)
+    if (!match || !copied) continue
+    return match.length > 1 ? fix(...match.slice(1)) : fix(description)
+  }
+  return description
+}
+
+const semantic = raw.semantic.map(([figmaName, lightRef, lightHex, figmaDarkRef, figmaDarkHex, figmaDescription]) => {
   const name = rename(figmaName)
+  const description = fixDescription(name, figmaDescription)
   const [darkRef, darkHex] = darkFocusShade(name, figmaDarkRef, figmaDarkHex)
   for (const hex of [lightHex, darkHex]) {
     if (!HEX.test(hex)) errors.push(`${name}: invalid color ${hex}`)
