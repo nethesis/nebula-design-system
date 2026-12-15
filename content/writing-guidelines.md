@@ -141,10 +141,18 @@ Icon buttons need a tooltip, and screen readers read the same text. Describe the
 From the [*New password form*](https://nethesis.github.io/vue-components/?path=/story/patterns-new-password-form--standard) and [*Create item drawer*](https://nethesis.github.io/vue-components/?path=/story/patterns-create-item-drawer--standard) patterns.
 
 - **Labels** are nouns that name the information or setting, not the way to enter it: `Username`, `Language`, `Admin password`. Use the same terms as the table columns and the detail views. A label can be a short instruction when a noun would be unclear, as in `Confirm new password`.
-- **Helper text** says why the information is needed, how it is used or which format is expected. Don't repeat the label, and show the requirements before an error happens. Keep it true both when the field is empty and when it is filled.
-- **Placeholders** show an example or the expected format (`e.g. name@example.com`), or say briefly what to do (`Filter users`). Never use a placeholder instead of a label, and don't repeat the label.
+- **Helper text** says how to fill in the field: the expected format, the allowed values, the requirements. Show the requirements before an error happens, and keep it true both when the field is empty and when it is filled.
+- **The tooltip of a field**, on the info icon next to the label, says what the field represents, or gives short background: what a term means, what the setting changes. Keep it to one to three sentences. Never put in a tooltip what users need to fill in the field: it stays hidden until they hover or focus the icon.
+- **Placeholders** show an example or the expected format (`e.g. name@example.com`), or say briefly what to do (`Filter users`). Never use a placeholder instead of a label.
 - **Validation messages** are either a simple instruction that says how to fix the value (`Enter a valid email address`) or a clear statement of what is wrong, without an imperative (`This name is already in use`, `Passwords do not match`). Don't blame users, and don't use `Invalid value` when the requirement is known. After a failed validation, the focus moves to the first invalid field: see [Accessibility](?page=accessibility#keyboard-and-focus).
 - Mark optional fields, not required ones. When a required field is empty, say `Required`, or give a positive instruction that names what is missing: `Enter a username`, `Select a language`, `Enter an integer number`.
+
+Helper text and tooltip of a hostname field:
+
+| Do | Don't |
+| --- | --- |
+| Helper text: `Use lowercase letters, digits and hyphens` | Helper text: `The name of the node in the cluster and in the alerts` |
+| Tooltip: `The hostname identifies the node in the cluster and in the alerts.` | Tooltip: `Use lowercase letters, digits and hyphens.` |
 
 Validation messages:
 
