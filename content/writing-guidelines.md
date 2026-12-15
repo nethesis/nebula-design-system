@@ -53,12 +53,19 @@ When a sentence names a specific page, menu item or tab, write it exactly as it 
 
 ## Punctuation
 
-- End full sentences with a period in descriptions, helper text and body text.
-- Don't use a period in titles, labels, buttons, tabs, badges, placeholders, table cells, tooltips and short inline validation messages.
-- In toast notifications, omit the final period when the description is one short sentence. Use normal punctuation when it has more sentences.
+- End a text with a period when it is made of complete, articulated sentences: descriptions, body text, the tooltip that explains a form field, a toast description with more sentences.
+- Don't use a period in short messages, even when they are sentences: `Required`, `Enter a positive integer`, validation messages, a toast description of one short sentence.
+- Don't use a period in text that works as a label: titles, labels, buttons, tabs, badges, placeholders, table cells, the tooltip of an icon button.
 - Don't end labels with a colon.
 - Use the ellipsis character `…`, not three dots. Use it only for text that is in progress (`Loading…`).
 - Use straight quotes around names the user must type: `Type 'Alice Fox' to confirm`. Don't put quotes around object names elsewhere.
+
+| Do | Don't |
+| --- | --- |
+| Required | Required. |
+| Enter a positive integer | Enter a positive integer. |
+| Delete user, as the tooltip of an icon button | Delete user. |
+| The system sends a copy of every report to this address. Leave it empty to send no copy. | The system sends a copy of every report to this address, leave it empty to send no copy |
 
 ## Style
 
