@@ -61,6 +61,15 @@ so that it agrees with this guide. Remove an item once it is done.
   (`dark:focus-visible:ring-primary-300`) follow, because changing every component is not worth it
   now. Until the variables are updated, `scripts/import-colors.mjs` writes shade 300 in
   `colors.json`: remove that override afterwards.
+- [ ] **Semantic colors** variables: the scrollbar tokens take the values of vue-components.
+  `Surface/Scrollbar` moves from Gray/400 to Gray/500 in the light theme: Gray/400 has 2.5:1
+  contrast on white, below the 3:1 of a component. `Surface/Scrollbar bg` moves from Gray/200
+  (dark Gray/800) to White (dark Gray/950), the color of the top bar (`Elevation/L0`): it is the
+  track of the page scrollbar, next to the top bar, and the scrollbars inside the page have a
+  transparent track, so that it never differs from the surface under it. Its description becomes
+  "Track of the page scrollbar, next to the top bar. The scrollbars inside the page have a
+  transparent track". Until the variables are updated, `scripts/import-colors.mjs` writes these
+  values in `colors.json`: remove that override afterwards.
 - [ ] **Semantic colors** variables: add `Icon/Favourite hover`, Indigo/900 in the light theme
   and Indigo/300 in the dark one, the hover color of the favorite star (see the `favorite` icon),
   and give `Icon/Favourite` a description: "The favorite star, solid and outline". My Nethesis

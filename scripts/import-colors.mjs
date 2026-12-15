@@ -60,6 +60,20 @@ const darkFocusShade = (name, ref, hex) => {
   return [`Primitive:${shade300}`, primitiveHex.get(shade300) ?? hex]
 }
 
+// Values of vue-components, taken here until the Figma variables are updated (see
+// figma-fixes.md): the scrollbar thumb is Gray/500 in the light theme, since
+// Gray/400 has less than 3:1 contrast on white, and the track of the page
+// scrollbar has the color of the top bar (Elevation/L0). The scrollbars inside
+// the page have a transparent track.
+const VALUE_FIXES = new Map([
+  ['Surface/Scrollbar', { light: 'Gray/500' }],
+  ['Surface/Scrollbar bg', { light: 'White', dark: 'Gray/950' }]
+])
+const fixValue = (name, theme, ref, hex) => {
+  const primitive = VALUE_FIXES.get(name)?.[theme]
+  return primitive ? [`Primitive:${primitive}`, primitiveHex.get(primitive) ?? hex] : [ref, hex]
+}
+
 // Descriptions fixed here until the Figma file is fixed (see figma-fixes.md):
 // each rule replaces a description copied from another token, only while
 // Figma still has that copy, so a fix in Figma wins. An empty text drops a
@@ -90,7 +104,8 @@ const DESCRIPTION_FIXES = [
   [/^Surface\/Toggle\/Background disabled$/, SURFACE_COPY, () => 'Background of a disabled toggle'],
   [/^Surface\/Skeleton$/, SURFACE_COPY, () => 'Skeleton placeholder of content that is loading'],
   [/^Surface\/Scrollbar$/, SURFACE_COPY, () => 'Thumb of a scrollbar'],
-  [/^Surface\/Scrollbar bg$/, SURFACE_COPY, () => 'Track of a scrollbar'],
+  [/^Surface\/Scrollbar bg$/, SURFACE_COPY, () =>
+    'Track of the page scrollbar, next to the top bar. The scrollbars inside the page have a transparent track'],
   [/^Surface\//, SURFACE_COPY, () => ''],
   [/^Text\/Calls and status\/(.+?)( on L2)?$/, SURFACE_COPY, (status, onL2) =>
     `Text of the ${status.toLowerCase()} status${onL2 ? ' on an L2 surface' : ''}`]
@@ -105,10 +120,11 @@ const fixDescription = (name, description) => {
   return description
 }
 
-const semantic = raw.semantic.map(([figmaName, lightRef, lightHex, figmaDarkRef, figmaDarkHex, figmaDescription]) => {
+const semantic = raw.semantic.map(([figmaName, figmaLightRef, figmaLightHex, figmaDarkRef, figmaDarkHex, figmaDescription]) => {
   const name = rename(figmaName)
   const description = fixDescription(name, figmaDescription)
-  const [darkRef, darkHex] = darkFocusShade(name, figmaDarkRef, figmaDarkHex)
+  const [lightRef, lightHex] = fixValue(name, 'light', figmaLightRef, figmaLightHex)
+  const [darkRef, darkHex] = fixValue(name, 'dark', ...darkFocusShade(name, figmaDarkRef, figmaDarkHex))
   for (const hex of [lightHex, darkHex]) {
     if (!HEX.test(hex)) errors.push(`${name}: invalid color ${hex}`)
   }
