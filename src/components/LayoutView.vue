@@ -42,7 +42,6 @@ import {
   NeTooltip,
   type NeNotificationV2
 } from '@nethesis/vue-components'
-import { library } from '@fortawesome/fontawesome-svg-core'
 import { computed, reactive, ref } from 'vue'
 import Layout from '../../content/layout.md'
 
@@ -173,9 +172,7 @@ const modalExamples = [
 ] as const
 
 // the toasts example, as My Nethesis shows them: on the screen, below the top
-// bar, and in its notifications drawer. NeToastNotificationV2 names its close
-// icon by string, so it must be in the icon library.
-library.add(faXmark)
+// bar, and in its notifications drawer
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000)
 const toasts: NeNotificationV2[] = [
   {
