@@ -18,7 +18,6 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import IntroductionView from './components/IntroductionView.vue'
 import GuidelinesView from './components/GuidelinesView.vue'
-import GlossaryView from './components/GlossaryView.vue'
 import { PAGE_TEXTS, type PageId } from './page-texts'
 
 // The pages of the site, grouped as in the sidebar. The foundations pages
@@ -68,7 +67,7 @@ export const PAGE_GROUPS: PageGroup[] = [
         id: 'glossary',
         ...PAGE_TEXTS['glossary'],
         icon: faBook,
-        component: GlossaryView
+        component: defineAsyncComponent(() => import('./components/GlossaryView.vue'))
       }
     ]
   },
