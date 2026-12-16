@@ -1,16 +1,19 @@
 // Copyright (C) 2026 Nethesis S.r.l.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// Vite plugin, dev server only: when glossary.yaml or icons.yaml is saved, it
-// runs scripts/build-data.mjs again. The page reloads with the new data, and
+// Vite plugin, dev server only: when a file that scripts/build-data.mjs reads
+// is saved (glossary.yaml, icons.yaml, the page texts and the headings of
+// content/*.md, which the see field links), it runs it again. The page reloads with the new data, and
 // validation errors are shown in the terminal and in the browser overlay.
 
 import { execFile } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-const DATA_PATHS = ['../glossary.yaml', '../icons.yaml'].map((path) =>
+const DATA_PATHS = ['../glossary.yaml', '../icons.yaml', '../src/page-texts.ts'].map((path) =>
   fileURLToPath(new URL(path, import.meta.url))
 )
+const CONTENT = fileURLToPath(new URL('../content/', import.meta.url))
+const isData = (path) => DATA_PATHS.includes(path) || (path.startsWith(CONTENT) && path.endsWith('.md'))
 const BUILD_DATA = fileURLToPath(new URL('./build-data.mjs', import.meta.url))
 
 export default function glossaryWatch() {
@@ -48,7 +51,7 @@ export default function glossaryWatch() {
 
       server.watcher.add(DATA_PATHS)
       server.watcher.on('change', (path) => {
-        if (DATA_PATHS.includes(path)) run(path)
+        if (isData(path)) run(path)
       })
     }
   }
