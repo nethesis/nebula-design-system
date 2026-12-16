@@ -65,14 +65,17 @@ const darkFocusShade = (name, ref, hex) => {
 // figma-fixes.md): the scrollbar thumb is Gray/500 in the light theme, since
 // Gray/400 has less than 3:1 contrast on white, and the track of the page
 // scrollbar has the color of the top bar (Elevation/L0). The scrollbars inside
-// the page have a transparent track.
+// the page have a transparent track. Each fix, [old, new], applies only while
+// Figma still has the old value, so a change in Figma wins.
 const VALUE_FIXES = new Map([
-  ['Surface/Scrollbar', { light: 'Gray/500' }],
-  ['Surface/Scrollbar bg', { light: 'White', dark: 'Gray/950' }]
+  ['Surface/Scrollbar', { light: ['Gray/400', 'Gray/500'] }],
+  ['Surface/Scrollbar bg', { light: ['Gray/200', 'White'], dark: ['Gray/800', 'Gray/950'] }]
 ])
 const fixValue = (name, theme, ref, hex) => {
-  const primitive = VALUE_FIXES.get(name)?.[theme]
-  return primitive ? [`Primitive:${primitive}`, primitiveHex.get(primitive) ?? hex] : [ref, hex]
+  const [old, primitive] = VALUE_FIXES.get(name)?.[theme] ?? []
+  return primitive && ref === `Primitive:${old}`
+    ? [`Primitive:${primitive}`, primitiveHex.get(primitive) ?? hex]
+    : [ref, hex]
 }
 
 // Descriptions fixed here until the Figma file is fixed (see figma-fixes.md):
