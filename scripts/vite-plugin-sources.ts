@@ -252,14 +252,21 @@ function icons() {
 
 // llms.txt lists the published files with the descriptions of their pages
 // (src/page-texts.ts). A file that holds several pages takes the descriptions
-// of all of them.
-const LLMS_SECTIONS: { title: string; files: { name: string; pages: PageId[] }[] }[] = [
+// of all of them. description replaces them when the file does not hold all
+// that its page describes; extra adds what the file holds from other pages.
+type LlmsFile = { name: string; pages: PageId[]; description?: string; extra?: string }
+const LLMS_SECTIONS: { title: string; files: LlmsFile[] }[] = [
   {
     title: 'Rules',
     files: [
       { name: 'Writing guidelines', pages: ['writing-guidelines'] },
       { name: 'Glossary', pages: ['glossary'] },
-      { name: 'Icons', pages: ['iconography'] },
+      {
+        name: 'Icons',
+        pages: ['iconography'],
+        description:
+          'Which icon to use for each meaning, the Nethesis custom icons, and how to import them.'
+      },
       { name: 'Accessibility', pages: ['accessibility'] },
       { name: 'Loading and errors', pages: ['loading-and-errors'] },
       { name: 'Layout', pages: ['layout'] }
@@ -269,7 +276,11 @@ const LLMS_SECTIONS: { title: string; files: { name: string; pages: PageId[] }[]
     title: 'Foundations',
     files: [
       { name: 'Colors', pages: ['colors'] },
-      { name: 'Foundations', pages: ['typography', 'spacing-and-border', 'elevation-and-shadow'] }
+      {
+        name: 'Foundations',
+        pages: ['typography', 'spacing-and-border', 'elevation-and-shadow'],
+        extra: 'The icon packages and the sizes of icons.'
+      }
     ]
   },
   { title: 'Optional', files: [{ name: 'Introduction', pages: ['introduction'] }] }
@@ -283,8 +294,10 @@ const COMPONENTS = `## Components
 function llms() {
   const section = ({ title, files }: (typeof LLMS_SECTIONS)[number]) =>
     `## ${title}\n\n${files
-      .map(({ name, pages }) => {
-        const description = pages.map((id) => PAGE_TEXTS[id].description).join(' ')
+      .map(({ name, pages, description: own, extra }) => {
+        const description = [own ?? pages.map((id) => PAGE_TEXTS[id].description).join(' '), extra]
+          .filter(Boolean)
+          .join(' ')
         return `- [${name}](${PAGE_FILES[pages[0]]}): ${description}`
       })
       .join('\n')}\n`
