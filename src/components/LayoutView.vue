@@ -179,14 +179,14 @@ const toasts: NeNotificationV2[] = [
     id: 'user',
     kind: 'success',
     title: 'User created',
-    description: 'User Alice Fox has been created',
+    description: 'User Alice Fox has been created.',
     timestamp: minutesAgo(1)
   },
   {
     id: 'contact',
     kind: 'error',
     title: 'Cannot save phonebook contact',
-    description: 'Request failed',
+    description: 'Request failed.',
     timestamp: minutesAgo(5),
     firstButtonLabel: 'Details',
     firstButtonAction: 'details',
