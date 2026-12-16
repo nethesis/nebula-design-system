@@ -223,8 +223,10 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
 
     <h2 id="icon-meanings">Meanings</h2>
     <p>
-      Use the same icon for the same meaning in every product. When a meaning is missing, choose a
-      Font Awesome Solid icon that no other meaning uses, and ask the UX team to add it here.
+      Use the same icon for the same meaning in every product, and never an icon of its Avoid
+      column. When a meaning is missing, you can use a new icon: a Font Awesome Solid icon that no
+      other meaning uses, or a Nethesis custom icon that has no meaning yet. Point it out in the
+      pull request, so that the UX team can review the choice and add the meaning here.
     </p>
     <p>
       Inside a badge, do not use the <code>circle-*</code> icons: use the same icon without the
