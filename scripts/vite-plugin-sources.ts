@@ -49,7 +49,7 @@ import {
   focusRing2
 } from '../src/foundations.ts'
 import { tokenAnchor } from '../src/text.ts'
-import { PAGE_TEXTS, type PageId } from '../src/page-texts.ts'
+import { PAGE_TEXTS, SITE, type PageId } from '../src/page-texts.ts'
 import {
   ICON_CATEGORIES,
   ICON_PACK_LABELS,
@@ -58,7 +58,7 @@ import {
   type IconEntry
 } from '../src/types.ts'
 
-export const SITE = 'https://nethesis.github.io/nebula-design-system/'
+export { SITE }
 const page = (id: string, anchor = '') => `${SITE}?page=${id}${anchor ? `#${anchor}` : ''}`
 const file = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const glossaryTerms = (): GlossaryEntry[] => JSON.parse(file('src/generated/glossary.json'))

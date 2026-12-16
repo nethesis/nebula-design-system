@@ -590,7 +590,7 @@
 </termEntry>
 <termEntry id="create">
 <descrip>Make a new object that did not exist before, such as a user, a group or a firewall rule.</descrip>
-<descrip type="Usage note">Use &quot;Add&quot; when the object already exists and is only associated with another one.</descrip>
+<descrip type="Usage note">Use &quot;Add&quot; when the object already exists and is only associated with another one. See Buttons and actions: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#buttons-and-actions</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Create</term>
@@ -672,7 +672,7 @@
 </termEntry>
 <termEntry id="delete">
 <descrip>Delete an object, such as a contact, a firewall rule or a user.</descrip>
-<descrip type="Usage note">Use &quot;Remove&quot; when the object only leaves a list or an association and still exists, for example a user removed from a group. For applications, use &quot;Uninstall&quot;. When the deletion has consequences beyond the object itself, ask for confirmation first. In My Nethesis, &quot;Delete&quot; is a soft delete: the object is kept, marked as deleted, and can be restored; &quot;Destroy&quot; deletes it for good. &quot;Archive&quot; is avoided only as an action on an object: it stays right for a file, such as a backup archive.</descrip>
+<descrip type="Usage note">Use &quot;Remove&quot; when the object only leaves a list or an association and still exists, for example a user removed from a group. For applications, use &quot;Uninstall&quot;. When the deletion has consequences beyond the object itself, ask for confirmation first. In My Nethesis, &quot;Delete&quot; is a soft delete: the object is kept, marked as deleted, and can be restored; &quot;Destroy&quot; deletes it for good. &quot;Archive&quot; is avoided only as an action on an object: it stays right for a file, such as a backup archive. See Delete confirmation: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#delete-confirmation; Delete and destroy confirmation: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#delete-and-destroy-confirmation</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Delete</term>
@@ -806,7 +806,7 @@
 </termEntry>
 <termEntry id="destroy">
 <descrip>Permanently delete an object, also one already soft-deleted (deleted but kept so that it can be restored), which can then no longer be restored.</descrip>
-<descrip type="Usage note">Only in products where &quot;Delete&quot; is a soft delete, which keeps the object so that it can be restored, today My Nethesis. Elsewhere, &quot;Delete&quot; is already permanent: use it instead. &quot;Destroy user&quot; (&quot;Distruggi utente&quot;), &quot;User destroyed&quot; (&quot;Utente distrutto&quot;).</descrip>
+<descrip type="Usage note">Only in products where &quot;Delete&quot; is a soft delete, which keeps the object so that it can be restored, today My Nethesis. Elsewhere, &quot;Delete&quot; is already permanent: use it instead. &quot;Destroy user&quot; (&quot;Distruggi utente&quot;), &quot;User destroyed&quot; (&quot;Utente distrutto&quot;). See Delete and destroy confirmation: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#delete-and-destroy-confirmation</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Destroy</term>
@@ -1008,7 +1008,7 @@
 </termEntry>
 <termEntry id="clear">
 <descrip>Empty a search field, a selection or a filter.</descrip>
-<descrip type="Usage note">&quot;Clear&quot; empties values; &quot;Reset&quot; brings them back to their defaults. Filters use one or the other.</descrip>
+<descrip type="Usage note">&quot;Clear&quot; empties values; &quot;Reset&quot; brings them back to their defaults. Filters use one or the other. See Table filters: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#table-filters</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Clear</term>
@@ -1061,7 +1061,7 @@
 </termEntry>
 <termEntry id="reset">
 <descrip>Bring values back to their defaults, for example the filters of a list.</descrip>
-<descrip type="Usage note">&quot;Reset filters&quot; (&quot;Reimposta filtri&quot;), &quot;Reset selection&quot; (&quot;Reimposta selezione&quot;), &quot;Reset password&quot; (&quot;Reimposta password&quot;). In Italian, &quot;Ripristina&quot; is for restoring a backup.</descrip>
+<descrip type="Usage note">&quot;Reset filters&quot; (&quot;Reimposta filtri&quot;), &quot;Reset selection&quot; (&quot;Reimposta selezione&quot;), &quot;Reset password&quot; (&quot;Reimposta password&quot;). In Italian, &quot;Ripristina&quot; is for restoring a backup. See Table filters: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#table-filters</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Reset</term>
@@ -1088,7 +1088,7 @@
 </termEntry>
 <termEntry id="compact-view">
 <descrip>A view of the interface with tighter spacing and the same font sizes, chosen by the user from the account menu. Its opposite is the standard view (&quot;vista standard&quot;).</descrip>
-<descrip type="Usage note">Menu items: &quot;Switch to compact view&quot; (&quot;Passa alla vista compatta&quot;) and &quot;Switch to standard view&quot; (&quot;Passa alla vista standard&quot;).</descrip>
+<descrip type="Usage note">Menu items: &quot;Switch to compact view&quot; (&quot;Passa alla vista compatta&quot;) and &quot;Switch to standard view&quot; (&quot;Passa alla vista standard&quot;). See Top bar: https://nethesis.github.io/nebula-design-system/?page=layout#top-bar</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Compact view</term>
@@ -1141,7 +1141,7 @@
 </termEntry>
 <termEntry id="refresh">
 <descrip>Get the latest data of a container, such as a table, a dashboard or a widget, without resetting the rest of the page, its filters or its scroll position.</descrip>
-<descrip type="Usage note">When there is room, name what is refreshed: &quot;Refresh data&quot; (&quot;Aggiorna dati&quot;), &quot;Refresh table&quot; (&quot;Aggiorna tabella&quot;). For the whole page, use &quot;Reload&quot;.</descrip>
+<descrip type="Usage note">When there is room, name what is refreshed: &quot;Refresh data&quot; (&quot;Aggiorna dati&quot;), &quot;Refresh table&quot; (&quot;Aggiorna tabella&quot;). For the whole page, use &quot;Reload&quot;. See Loading: https://nethesis.github.io/nebula-design-system/?page=loading-and-errors#loading</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Refresh</term>
@@ -1195,7 +1195,7 @@
 </termEntry>
 <termEntry id="cancel">
 <descrip>Abandon an unfinished action, such as a form or a confirmation, without saving anything.</descrip>
-<descrip type="Usage note">In Italian &quot;Cancella&quot; means delete, so it would suggest that data is lost. To dismiss information with no pending changes, use &quot;Close&quot; (&quot;Chiudi&quot;).</descrip>
+<descrip type="Usage note">In Italian &quot;Cancella&quot; means delete, so it would suggest that data is lost. To dismiss information with no pending changes, use &quot;Close&quot; (&quot;Chiudi&quot;). See Buttons and actions: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#buttons-and-actions</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Cancel</term>
@@ -1222,7 +1222,7 @@
 </termEntry>
 <termEntry id="details">
 <descrip>The button that opens the page of an object, in a table row or a card.</descrip>
-<descrip type="Usage note">&quot;Show details&quot; is for content that opens in place.</descrip>
+<descrip type="Usage note">&quot;Show details&quot; is for content that opens in place. See Buttons and actions: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#buttons-and-actions</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Details</term>
@@ -1249,7 +1249,7 @@
 </termEntry>
 <termEntry id="show">
 <descrip>Make content visible in place, such as a password, more rows or the notifications.</descrip>
-<descrip type="Usage note">Its opposite is &quot;Hide&quot; (&quot;Nascondi&quot;). &quot;Show more&quot; (&quot;Mostra di più&quot;), &quot;Show password&quot; (&quot;Mostra password&quot;). To open the page of an object, use &quot;Details&quot;; to open another page, use &quot;Go to&quot;.</descrip>
+<descrip type="Usage note">Its opposite is &quot;Hide&quot; (&quot;Nascondi&quot;). &quot;Show more&quot; (&quot;Mostra di più&quot;), &quot;Show password&quot; (&quot;Mostra password&quot;). To open the page of an object, use &quot;Details&quot;; to open another page, use &quot;Go to&quot;. See Buttons and actions: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#buttons-and-actions</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Show</term>

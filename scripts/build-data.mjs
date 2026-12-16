@@ -23,7 +23,7 @@ import { fal as nsLight } from '@nethesis/nethesis-light-svg-icons'
 import { fab as nsBrands } from '@nethesis/nethesis-brands-svg-icons'
 import { slug } from './slug.mjs'
 import { validateGlossary, validateIcons } from './validate-data.mjs'
-import { PAGE_TEXTS } from '../src/page-texts.ts'
+import { PAGE_TEXTS, SITE } from '../src/page-texts.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const checkOnly = process.argv.includes('--check')
@@ -88,7 +88,15 @@ function tbx(lang) {
   const body = []
 
   for (const entry of entries) {
-    const notes = entry.notes ? `\n<descrip type="Usage note">${xml(entry.notes)}</descrip>` : ''
+    // the see field becomes links to the site, so that the note keeps the
+    // rules it refers to
+    const see = entry.see?.map((target) => {
+      const [page, anchor] = target.split('#')
+      const title = (anchor && sections.get(page)?.get(anchor)) || PAGE_TEXTS[page].title
+      return `${title}: ${SITE}?page=${page}${anchor ? `#${anchor}` : ''}`
+    })
+    const usage = [entry.notes, see && `See ${see.join('; ')}`].filter(Boolean).join(' ')
+    const notes = usage ? `\n<descrip type="Usage note">${xml(usage)}</descrip>` : ''
 
     if (entry.untranslatable) {
       body.push(`<termEntry id="${entry.id}">

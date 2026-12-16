@@ -6,6 +6,9 @@
 // published files (scripts/vite-plugin-sources.ts) can read them too: the
 // description is both the subtitle of the page and its line in llms.txt.
 
+// The address of the published site, for the links to its pages.
+export const SITE = 'https://nethesis.github.io/nebula-design-system/'
+
 export const PAGE_TEXTS = {
   introduction: {
     title: 'Nebula Design System',
