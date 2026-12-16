@@ -22,6 +22,7 @@ import { fas as nsSolid } from '@nethesis/nethesis-solid-svg-icons'
 import { fal as nsLight } from '@nethesis/nethesis-light-svg-icons'
 import { fab as nsBrands } from '@nethesis/nethesis-brands-svg-icons'
 import { slug } from './slug.mjs'
+import { headings } from './headings.mjs'
 import { validateGlossary, validateIcons } from './validate-data.mjs'
 import { PAGE_TEXTS, SITE } from '../src/page-texts.ts'
 
@@ -61,7 +62,7 @@ const sections = new Map(
     } catch {
       return [page, null]
     }
-    return [page, new Map([...text.matchAll(/^#{2,6} (.+)$/gm)].map(([, title]) => [slug(title), title]))]
+    return [page, new Map(headings(text).map(({ id, title }) => [id, title]))]
   })
 )
 const icons = parse(readFileSync(join(root, 'icons.yaml'), 'utf8'))

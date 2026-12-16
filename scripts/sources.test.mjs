@@ -11,7 +11,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
-import { slug } from './slug.mjs'
+import { headings as pageHeadings } from './headings.mjs'
 
 // the published files read the data generated from glossary.yaml and icons.yaml
 execFileSync(process.execPath, [new URL('./build-data.mjs', import.meta.url).pathname])
@@ -27,8 +27,7 @@ const data = Object.fromEntries(
     .filter(([name]) => name.endsWith('.json'))
     .map(([name, content]) => [name, JSON.parse(content)])
 )
-const headings = (path) =>
-  [...read(path).matchAll(/^#{2,6} (.+)$/gm)].map(([, title]) => slug(title))
+const headings = (path) => pageHeadings(read(path)).map(({ id }) => id)
 
 // The anchors of each page, and the expressions that render them in the
 // views: if a view changes how it builds an id, the links break and this fails.
