@@ -135,6 +135,7 @@ Icon buttons need a tooltip, and screen readers read the same text. Describe the
 | --- | --- |
 | Delete user | Trash |
 | Copy phone number | Click here |
+| No tooltip on the X that closes a modal, only `Close` for screen readers | Tooltip `Close` on the X of a modal |
 
 ## Forms
 
