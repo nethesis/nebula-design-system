@@ -8,6 +8,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { ELEVATION } from '../src/foundations.ts'
 
 const OUTPUT = fileURLToPath(new URL('../data/colors.json', import.meta.url))
 const HEX = /^#[0-9a-f]{6}([0-9a-f]{2})?$/
@@ -86,12 +87,12 @@ const DESCRIPTION_FIXES = [
   [/^Product Primary\/My Nethesis\//, /NethService/, (description) => description.replace('NethService', 'My Nethesis')],
   [/^Text\/Danger$/, /rose background/, () => 'Danger and error text'],
   [/^Text\/Warning$/, /rose background/, () => 'Warning text'],
-  [/^Elevation\/L0$/, /S0/, () => 'The sidebar and the top bar'],
-  [/^Elevation\/L1$/, /\(es: /, () => 'The page and the drawer'],
-  [/^Elevation\/L2$/, /S0/, () => 'Content on an L1 surface'],
-  [/^Elevation\/L2 invert$/, /S0/, () => 'Content that stands out on an L1 surface, with the L0 color'],
-  [/^Elevation\/L3$/, /S0/, () => 'Content on an L2 surface'],
-  [/^Elevation\/L4$/, /S0/, () => 'Content on an L3 surface'],
+  // the elevation levels take the use of the Elevation and shadow page
+  ...ELEVATION.map(({ level, use }) => [
+    new RegExp(`^Elevation/${level}$`),
+    level === 'L1' ? /\(es: / : /S0/,
+    () => use.replace(/\.$/, '')
+  ]),
   [/^Border\/Ring\/Error-focus$/, /InlineNotification/, () => 'Ring of an input with an error'],
   [/^Border\/Ring\/Toast$/, /InlineNotification/, () => 'Ring of a toast notification'],
   [/^Border\/Accent\//, /InlineNotification/, () => ''],

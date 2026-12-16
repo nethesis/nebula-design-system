@@ -15,9 +15,8 @@ const { isDark } = useTheme()
     <h2 id="elevation">Elevation</h2>
     <p>
       Elevation and shadow give depth to the interface, and build a visual hierarchy that guides the
-      attention of users. Each level, from L0 to L4, has a surface color from the gray palette: L0
-      is for the sidebar and the top bar, L1 for the page, and each next level for content on the
-      previous one. L2 invert uses the L0 color to stand out on an L1 surface.
+      attention of users. Each level, from L0 to L4, has a surface color from the gray palette, and
+      the table says where it goes.
     </p>
     <p>The example follows the theme selected in the top bar.</p>
     <div

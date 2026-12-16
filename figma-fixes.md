@@ -42,9 +42,8 @@ so that it agrees with this guide. Remove an item once it is done.
   - `Border/Ring/Error-focus` says "components like InlineNotification", while it is the ring of
     an input with an error;
   - `Elevation/L0`, `L2`, `L2 invert`, `L3` and `L4` say "Background color for content on S0 (es:
-    cards)": S0 does not exist, "es:" is Italian, and each level has its own use (L0 the sidebar
-    and the top bar, L1 the page and the drawer, each next level content on the previous one, L2
-    invert the L0 color on an L1 surface); `Elevation/L1` also says "es:";
+    cards)": S0 does not exist, "es:" is Italian, and each level has its own use, as in the
+    Elevation table of the site; `Elevation/L1` also says "es:";
   - 29 `Surface` tokens (Rounded icon, Phone island, Toggle, Skeleton, Scrollbar, the status
     surfaces…) and the 5 `Text/Calls and status` tokens say "Icons or content not text", the
     description of the Icon tokens.
