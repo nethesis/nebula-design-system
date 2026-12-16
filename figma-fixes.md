@@ -22,9 +22,8 @@ so that it agrees with this guide. Remove an item once it is done.
   example "La segreteria per l'interno 101 è stata attivata" becomes "… è stata abilitata"
   (Enable is *Abilita*, not *Attiva*).
 - [ ] **Toast Notification** page, *Toast Notification_Guideline and use cases*: "Toast
-  descriptions do not require a final period" becomes "Omit the final period when the description
-  is one short sentence; use normal punctuation when it has more sentences", as on the Writing
-  guidelines page.
+  descriptions do not require a final period" becomes "End the description with a period, also
+  when it is one short sentence", as in Punctuation on the Writing guidelines page.
 
 - [ ] **Colors** page, *Colors documentation*: typos "sush" (such) in the Text token description,
   and "Emerald /500" (Emerald/500) in the NethVoice Product Primary table.
