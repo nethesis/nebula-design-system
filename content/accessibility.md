@@ -23,15 +23,17 @@ your own markup or build with another stack.
   as `Deleted` with its icon.
 - **The placeholder is not enough**: `Text/Placeholder` is lighter than the other Text tokens.
   Never put information only in a placeholder (see [Forms](?page=writing-guidelines#forms)).
-- **Color is never the only signal.** A status also has a text: show it, when possible, as its
-  icon followed by its label, and use a badge, which has a label, where an icon and a label don't
-  fit. A notification has an icon and a title, a field with an error has its validation message,
-  not just a red border.
+- **Color is never the only signal.** A status also has a text: show it as its icon followed by
+  its label, such as in a status column, a details page or a card. Use a badge only in two
+  cases. The first is a status next to the name of an object, in the same cell or line, such as
+  `Never logged in` next to the name of a user in a table. The second is the severity of an alert
+  (`Critical`, `Warning`, `Info`). A notification has an icon and a title, a field with an error
+  has its validation message, not just a red border.
 
 | Where | Do | Don't |
 | --- | --- | --- |
 | Less important text | `text-gray-600 dark:text-gray-400` | `text-gray-900/60`, `opacity-70` |
-| Status | The `Expired` icon and label, or a badge that says `Expired` | A red dot alone |
+| Status | The `Expired` icon and label in the Status column; a `Never logged in` badge next to the name of a user; a `Critical` badge in the Severity column of alerts | A red dot alone; an `Expired` badge in the Status column |
 | Soft-deleted row | `Text/Tertiary neutral`, with the `Deleted` status | `opacity-50` |
 
 ## Keyboard and focus
