@@ -14,7 +14,7 @@ The text should help users understand what is happening, identify the affected i
 
 | Do | Don't |
 | --- | --- |
-| User Alice Fox has been created | Operation completed successfully |
+| User Alice Fox has been created. | Operation completed successfully |
 
 ## Voice and tone
 
@@ -33,7 +33,7 @@ Be clear, direct and calm. Say what happened and what users can do. Don't joke, 
 | User created | Great! The operation was completed successfully! |
 | Delete user | Are you sure you want to delete this user? |
 | Cannot connect to the leader node | Oops! Something bad happened |
-| You don't have permission to view this page | Access denied: insufficient privileges |
+| You don't have permission to view this page. | Access denied: insufficient privileges |
 
 ## Capitalization
 
@@ -53,12 +53,20 @@ When a sentence names a specific page, menu item or tab, write it exactly as it 
 
 ## Punctuation
 
-- End full sentences with a period in descriptions, helper text and body text.
-- Don't use a period in titles, labels, buttons, tabs, badges, placeholders, table cells, tooltips and short inline validation messages.
-- In toast notifications, omit the final period when the description is one short sentence. Use normal punctuation when it has more sentences.
+- The final period depends on where the text goes, not on how long it is. End with a period the text in a place that can hold long sentences, even when it is one short sentence: the descriptions of pages, drawers, modals, cards, form sections and empty states, the descriptions of notifications, both toast and inline, the tooltip of a form field when it is a sentence, and body text.
+- Don't use a period where space is limited: helper text, validation messages, the descriptions of the options of radio buttons, checkboxes, toggles and selectable cards. When a helper text has two sentences, which is rare, end both with a period.
+- Don't use a period in text that works as a label: titles, labels, buttons, tabs, badges, placeholders, table cells, the tooltip of an icon button, such as those in the top bar, and the tooltip of a form field that only names something, such as `Hostname of the node`.
 - Don't end labels with a colon.
 - Use the ellipsis character `…`, not three dots. Use it only for text that is in progress (`Loading…`).
 - Use straight quotes around names the user must type: `Type 'Alice Fox' to confirm`. Don't put quotes around object names elsewhere.
+
+| Where | Do | Don't |
+| --- | --- | --- |
+| Validation message | Enter a positive integer | Enter a positive integer. |
+| Helper text | Use lowercase letters, digits and hyphens | Use lowercase letters, digits and hyphens. |
+| Tooltip of an icon button | Delete user | Delete user. |
+| Description of an empty state | Try changing your search filters. | Try changing your search filters |
+| Description of a toast | User Alice Fox has been created. | User Alice Fox has been created |
 
 ## Style
 
@@ -122,22 +130,31 @@ A label is usually a verb and an object, but a few labels are shorter because th
 | Row or card | Details | View, See details, View details |
 | Menu of a row or a card | Edit, Delete | Edit user, Delete user |
 
-Icon buttons need a tooltip, and screen readers read the same text. Describe the action, not the icon: a short verb phrase, naming the item when the context doesn't, with no final period.
+Icon buttons need a tooltip, and screen readers read the same text. Describe the action, not the icon: a short verb phrase, naming the item when the context doesn't, with no final period. Common icon buttons, whose icon is clear wherever it appears, need no tooltip, only the text for screen readers: the menu of a row or a card (ellipsis), the chevron that opens a menu or expands a section, and the X that closes a modal, a drawer or a notification.
 
 | Do | Don't |
 | --- | --- |
 | Delete user | Trash |
 | Copy phone number | Click here |
+| No tooltip on the X that closes a modal, only `Close` for screen readers | Tooltip `Close` on the X of a modal |
 
 ## Forms
 
 From the [*New password form*](https://nethesis.github.io/vue-components/?path=/story/patterns-new-password-form--standard) and [*Create item drawer*](https://nethesis.github.io/vue-components/?path=/story/patterns-create-item-drawer--standard) patterns.
 
 - **Labels** are nouns that name the information or setting, not the way to enter it: `Username`, `Language`, `Admin password`. Use the same terms as the table columns and the detail views. A label can be a short instruction when a noun would be unclear, as in `Confirm new password`.
-- **Helper text** says why the information is needed, how it is used or which format is expected. Don't repeat the label, and show the requirements before an error happens. Keep it true both when the field is empty and when it is filled.
-- **Placeholders** show an example or the expected format (`e.g. name@example.com`), or say briefly what to do (`Filter users`). Never use a placeholder instead of a label, and don't repeat the label.
+- **Helper text** says how to fill in the field: the expected format, the allowed values, the requirements. Show the requirements before an error happens, and keep it true both when the field is empty and when it is filled.
+- **The tooltip of a field**, on the info icon next to the label, says what the field represents, or gives short background: what a term means, what the setting changes. Keep it to a short phrase or one to three sentences. Never put in a tooltip what users need to fill in the field: it stays hidden until they hover or focus the icon.
+- **Placeholders** show an example or the expected format (`e.g. name@example.com`), or say briefly what to do (`Filter users`). Never use a placeholder instead of a label.
 - **Validation messages** are either a simple instruction that says how to fix the value (`Enter a valid email address`) or a clear statement of what is wrong, without an imperative (`This name is already in use`, `Passwords do not match`). Don't blame users, and don't use `Invalid value` when the requirement is known. After a failed validation, the focus moves to the first invalid field: see [Accessibility](?page=accessibility#keyboard-and-focus).
 - Mark optional fields, not required ones. When a required field is empty, say `Required`, or give a positive instruction that names what is missing: `Enter a username`, `Select a language`, `Enter an integer number`.
+
+Helper text and tooltip of a hostname field:
+
+| Do | Don't |
+| --- | --- |
+| Helper text: `Use lowercase letters, digits and hyphens` | Helper text: `The name of the node in the cluster and in the alerts` |
+| Tooltip: `The hostname identifies the node in the cluster and in the alerts.` | Tooltip: `Use lowercase letters, digits and hyphens.` |
 
 Validation messages:
 
@@ -262,8 +279,8 @@ From the [*Inline error notification* pattern](https://nethesis.github.io/vue-co
 From the [*Success toast notification* pattern](https://nethesis.github.io/vue-components/?path=/story/patterns-success-toast-notification--item-created).
 
 - Title: say concisely what happened, in the past tense, without names or articles. For changes to an object, a good pattern is `<Object> created`, `<Object> updated`, `<Object> deleted`.
-- Description: add the details the title leaves out, such as which object or what happens next. For changes to an object, a good pattern is `<Object type> <name> has been created`.
-- For several objects without a name: `Voicemail has been enabled for the selected users`. When the number matters: `8 users have been imported from the CSV file`.
+- Description: add the details the title leaves out, such as which object or what happens next. For changes to an object, a good pattern is `<Object type> <name> has been created.`
+- For several objects without a name: `Voicemail has been enabled for the selected users.` When the number matters: `8 users have been imported from the CSV file.`
 - Don't show a toast for actions whose result is already visible on the page.
 
 ### Inline notifications
@@ -317,14 +334,14 @@ Other rules:
 
 - Keep the English capitalization: sentence case. Write the name of a page, menu item or tab exactly as its Italian label: `Vai alla Dashboard`, `Vai alle Impostazioni`. Translate **Go to** as *Vai a* and **Open** as *Apri*.
 - Don't translate the terms marked *Keep in English* in the [glossary](?page=glossary). Translate everything else, including `Download` (`Scarica`) and `Upload` (`Carica`).
-- For notifications about an object, use the definite article: `L'utente <name> è stato creato`, `La regola <name> è stata eliminata`.
+- For notifications about an object, use the definite article: `L'utente <name> è stato creato.`, `La regola <name> è stata eliminata.`
 - Patterns to reuse:
 
 | English | Italian |
 | --- | --- |
 | Cannot save phonebook contact | Impossibile salvare il contatto della rubrica |
 | User created | Utente creato |
-| User Alice Fox has been created | L'utente Alice Fox è stato creato |
+| User Alice Fox has been created. | L'utente Alice Fox è stato creato. |
 | User Alice Fox will be deleted. | L'utente Alice Fox verrà eliminato. |
 | Type 'Alice Fox' to confirm | Digita 'Alice Fox' per confermare |
 | No users found | Nessun utente trovato |

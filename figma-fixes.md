@@ -22,9 +22,8 @@ so that it agrees with this guide. Remove an item once it is done.
   example "La segreteria per l'interno 101 è stata attivata" becomes "… è stata abilitata"
   (Enable is *Abilita*, not *Attiva*).
 - [ ] **Toast Notification** page, *Toast Notification_Guideline and use cases*: "Toast
-  descriptions do not require a final period" becomes "Omit the final period when the description
-  is one short sentence; use normal punctuation when it has more sentences", as on the Writing
-  guidelines page.
+  descriptions do not require a final period" becomes "End the description with a period, also
+  when it is one short sentence", as in Punctuation on the Writing guidelines page.
 
 - [ ] **Colors** page, *Colors documentation*: typos "sush" (such) in the Text token description,
   and "Emerald /500" (Emerald/500) in the NethVoice Product Primary table.
@@ -39,9 +38,18 @@ so that it agrees with this guide. Remove an item once it is done.
   - the My Nethesis tokens mention NethService;
   - `Text/Warning` says "on rose background";
   - `Border/Ring/Toast` and the `Border/Accent` tokens say "components like InlineNotification";
+  - `Text/Danger` says "on rose background", while it is the text of dangers and errors;
+  - `Border/Ring/Error-focus` says "components like InlineNotification", while it is the ring of
+    an input with an error;
+  - `Elevation/L0`, `L2`, `L2 invert`, `L3` and `L4` say "Background color for content on S0 (es:
+    cards)": S0 does not exist, "es:" is Italian, and each level has its own use, as in the
+    Elevation table of the site; `Elevation/L1` also says "es:";
   - 29 `Surface` tokens (Rounded icon, Phone island, Toggle, Skeleton, Scrollbar, the status
     surfaces…) and the 5 `Text/Calls and status` tokens say "Icons or content not text", the
     description of the Icon tokens.
+
+  Until Figma is fixed, `scripts/import-colors.mjs` replaces these copies in `colors.json`: with the right
+  description when its meaning is known, otherwise with none.
 - [ ] **Semantic colors** variables: 163 of the 251 tokens have no description, among them 52 of the
   56 `Icon` tokens, 30 of the 47 `Text` tokens and all the `Utility` tokens. The site and
   `colors.json` show the descriptions to designers and coding agents.
@@ -51,6 +59,15 @@ so that it agrees with this guide. Remove an item once it is done.
   (`dark:focus-visible:ring-primary-300`) follow, because changing every component is not worth it
   now. Until the variables are updated, `scripts/import-colors.mjs` writes shade 300 in
   `colors.json`: remove that override afterwards.
+- [ ] **Semantic colors** variables: the scrollbar tokens take the values of vue-components.
+  `Surface/Scrollbar` moves from Gray/400 to Gray/500 in the light theme: Gray/400 has 2.5:1
+  contrast on white, below the 3:1 of a component. `Surface/Scrollbar bg` moves from Gray/200
+  (dark Gray/800) to White (dark Gray/950), the color of the top bar (`Elevation/L0`): it is the
+  track of the page scrollbar, next to the top bar, and the scrollbars inside the page have a
+  transparent track, so that it never differs from the surface under it. Its description becomes
+  "Track of the page scrollbar, next to the top bar. The scrollbars inside the page have a
+  transparent track". Until the variables are updated, `scripts/import-colors.mjs` writes these
+  values in `colors.json`: remove that override afterwards.
 - [ ] **Semantic colors** variables: add `Icon/Favourite hover`, Indigo/900 in the light theme
   and Indigo/300 in the dark one, the hover color of the favorite star (see the `favorite` icon),
   and give `Icon/Favourite` a description: "The favorite star, solid and outline". My Nethesis

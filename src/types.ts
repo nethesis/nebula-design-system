@@ -1,6 +1,8 @@
 //  Copyright (C) 2026 Nethesis S.r.l.
 //  SPDX-License-Identifier: GPL-3.0-or-later
 
+import type { PageId } from './page-texts'
+
 export type Product =
   | 'all'
   | 'ns8'
@@ -19,6 +21,11 @@ export type GlossaryEntry = {
   products: Product[]
   avoid?: { en?: string[]; it?: string[] }
   notes?: string
+  // the pages of the site with more on the term: the title of the page, and the
+  // section when the anchor is a heading of a markdown page
+  see?: { page: PageId; anchor?: string; title: string; section?: string }[]
+  // the icons of icons.yaml whose glossary field names the term
+  icons?: { id: string; meaning: string; icon: string; pack: IconEntry['pack'] }[]
 }
 
 export const PRODUCT_LABELS: Record<Product, string> = {

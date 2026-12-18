@@ -159,6 +159,11 @@ form-in-page
 - A page that lists objects follows the
   [*Table page* pattern](https://nethesis.github.io/vue-components/?path=/story/patterns-table-page--standard):
   the toolbar with search and filters above the table, the actions of each row on its right.
+- When the options of a filter depend on another filter, such as the versions offered for the
+  chosen types, it is better to put the filters in that order, after the search field: each one
+  after the filters it depends on. Users then choose from left to right, and a filter they
+  already set does not change its options. It is a recommendation, not a rule: a filter used
+  much more often can come first.
 - When the objects of a table have a page of their own, each row has the *Details* button
   (`tertiary`, with the eye icon) as its first action, before the menu of the other actions, as
   in the pattern. The name of the object can link to the same page, but it does not replace the

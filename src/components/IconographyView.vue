@@ -5,7 +5,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import type { IconDefinition, IconName, IconPack } from '@fortawesome/fontawesome-svg-core'
+import type { IconDefinition, IconPack } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faMagnifyingGlass, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
 import { fas } from '@nethesis/nethesis-solid-svg-icons'
@@ -23,7 +23,7 @@ import {
   NeTextInput
 } from '@nethesis/vue-components'
 import iconEntries from '../generated/icons.json'
-import iconSvgs from '../generated/icon-svgs.json'
+import { svg } from '../icon-svg'
 import glossary from '../generated/glossary.json'
 import { ICON_PACKAGES, ICON_SIZES } from '../foundations'
 import { normalize } from '../text'
@@ -71,13 +71,6 @@ const CUSTOM_ICONS = [
 const entries = iconEntries as IconEntry[]
 const glossaryTerms = new Map((glossary as GlossaryEntry[]).map((term) => [term.id, term.en]))
 
-// the icons are generated with their paths, so the page does not load the
-// whole Font Awesome pack
-const svgs: Record<string, { width: number; height: number; path: string }> = iconSvgs
-function svg(pack: string, name: string): IconDefinition {
-  const { width, height, path } = svgs[`${pack}:${name}`]
-  return { prefix: 'fas', iconName: name as IconName, icon: [width, height, [], '', path] }
-}
 
 const textFilter = ref('')
 
@@ -158,7 +151,8 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
     ><code>{{ PACKAGES }}</code></pre>
     <p>
       An icon next to a text label is decorative: hide it from screen readers with
-      <code>aria-hidden="true"</code>. An icon without text needs a label and a tooltip, as the
+      <code>aria-hidden="true"</code>. An icon without text needs a label, and a tooltip unless it is
+      a common icon button, as the
       <a
         href="?page=writing-guidelines#buttons-and-actions"
         class="text-primary-700 underline dark:text-primary-500"
@@ -229,8 +223,10 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
 
     <h2 id="icon-meanings">Meanings</h2>
     <p>
-      Use the same icon for the same meaning in every product. When a meaning is missing, choose a
-      Font Awesome Solid icon that no other meaning uses, and ask the UX team to add it here.
+      Use the same icon for the same meaning in every product, and never an icon of its Avoid
+      column. When a meaning is missing, you can use a new icon: a Font Awesome Solid icon that no
+      other meaning uses, or a Nethesis custom icon that has no meaning yet. Point it out in the
+      pull request, so that the UX team can review the choice and add the meaning here.
     </p>
     <p>
       Inside a badge, do not use the <code>circle-*</code> icons: use the same icon without the

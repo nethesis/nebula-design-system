@@ -34,6 +34,7 @@ import { fileURLToPath } from 'node:url'
 import { Marked, Renderer } from 'marked'
 import { parse } from 'vue/compiler-sfc'
 import { slug } from './slug.mjs'
+import { plainText } from './headings.mjs'
 
 export const CONTENT_DIR = fileURLToPath(new URL('../content/', import.meta.url))
 
@@ -86,9 +87,6 @@ const escape = (text) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
-
-const plainText = (tokens = []) =>
-  tokens.map((token) => (token.tokens ? plainText(token.tokens) : token.text)).join('')
 
 export function renderMarkdown(markdown, filename = 'page.md') {
   const errors = []

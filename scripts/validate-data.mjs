@@ -15,7 +15,17 @@ export const ENTRY_PACKS = Object.keys(ICON_PACK_LABELS).filter((pack) => pack !
 // page, such as #icon-library
 export const RESERVED_ICON_IDS = ['library', 'meanings']
 
-const GLOSSARY_FIELDS = ['id', 'en', 'it', 'untranslatable', 'definition', 'products', 'avoid', 'notes']
+const GLOSSARY_FIELDS = [
+  'id',
+  'en',
+  'it',
+  'untranslatable',
+  'definition',
+  'products',
+  'avoid',
+  'notes',
+  'see'
+]
 const ICON_FIELDS = [
   'id',
   'meaning',
@@ -67,7 +77,10 @@ function checkProducts(products, where, required) {
     .map((product) => `${where}: unknown product "${product}"`)
 }
 
-export function validateGlossary(entries) {
+// pageAnchors: for each page of the site, the anchors that the see field of a
+// term can name, or null when this check cannot list them (the links to those
+// anchors are checked in sources.test.mjs)
+export function validateGlossary(entries, { pageAnchors = new Map() } = {}) {
   if (!Array.isArray(entries)) return ['glossary.yaml must be a list of entries']
   const errors = []
   const ids = new Set()
@@ -92,6 +105,21 @@ export function validateGlossary(entries) {
     }
     if (entry.untranslatable !== true && !('it' in entry)) errors.push(`${where}: missing it`)
     errors.push(...checkProducts(entry.products, where, true))
+
+    if ('see' in entry) {
+      if (!isTextList(entry.see)) {
+        errors.push(`${where}: see must be a non-empty list`)
+      } else {
+        for (const target of entry.see) {
+          const [page, anchor] = target.split('#')
+          const anchors = pageAnchors.get(page)
+          if (anchors === undefined) errors.push(`${where}: see "${target}": no page "${page}"`)
+          else if (anchor && anchors && !anchors.has(anchor)) {
+            errors.push(`${where}: see "${target}": no section "${anchor}" in ${page}`)
+          }
+        }
+      }
+    }
 
     const key = typeof entry.en === 'string' ? entry.en.toLowerCase() : null
     if (key && enTerms.has(key)) errors.push(`${where}: "${entry.en}" is already defined`)

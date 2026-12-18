@@ -293,7 +293,7 @@ export const ELEVATION = [
   },
   {
     level: 'L2 invert',
-    use: 'Content on L1, as an alternative to L2: it has the L0 color.',
+    use: 'Content that stands out on L1, such as cards, as an alternative to L2: it has the L0 color.',
     light: 'white',
     dark: 'gray-950',
     className: 'bg-white dark:bg-gray-950'
