@@ -60,5 +60,5 @@ foundations and the vue-components library do not. For its components and visual
 
 - [Carbon Design System v10](https://v10.carbondesignsystem.com/): the design system.
 - [ns8-ui-lib Storybook](https://nethserver.github.io/ns8-ui-lib/): the NethServer 8 components.
-- [Carbon Components Vue Storybook](https://vue.carbondesignsystem.com/vue2/): the Carbon
+- [Carbon Components Vue Storybook](https://nethserver.github.io/carbon-components-vue/): the Carbon
   components for Vue 2.
