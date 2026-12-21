@@ -672,7 +672,7 @@
 </termEntry>
 <termEntry id="delete">
 <descrip>Delete an object, such as a contact, a firewall rule or a user.</descrip>
-<descrip type="Usage note">Use &quot;Remove&quot; when the object only leaves a list or an association and still exists, for example a user removed from a group. For applications, use &quot;Uninstall&quot;. When the deletion has consequences beyond the object itself, ask for confirmation first. In My Nethesis, &quot;Delete&quot; is a soft delete: the object is kept, marked as deleted, and can be restored; &quot;Destroy&quot; deletes it for good. &quot;Archive&quot; is avoided only as an action on an object: it stays right for a file, such as a backup archive. See Delete confirmation: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#delete-confirmation; Delete and destroy confirmation: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#delete-and-destroy-confirmation</descrip>
+<descrip type="Usage note">Use &quot;Remove&quot; when the object only leaves a list or an association and still exists, for example a user removed from a group. For applications, use &quot;Uninstall&quot;. In My Nethesis, &quot;Delete&quot; is a soft delete: the object is kept, marked as deleted, and can be restored; &quot;Destroy&quot; deletes it for good. &quot;Archive&quot; is avoided only as an action on an object: it stays right for a file, such as a backup archive. See Delete confirmation: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#delete-confirmation; Delete and destroy confirmation: https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#delete-and-destroy-confirmation</descrip>
 <langSet xml:lang="en">
 <tig>
 <term>Delete</term>
