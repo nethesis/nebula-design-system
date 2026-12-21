@@ -12,7 +12,7 @@ import glossary from './generated/glossary.json'
 import iconEntries from './generated/icons.json'
 import { GROUPS, SEMANTIC, groupAnchor, tailwindClasses } from './colors'
 import { TEXT_STYLE_GROUPS } from './foundations'
-import { RULES, rulesText } from './foundation-rules'
+import { RULES, rulesPlainText } from './foundation-rules'
 import { PAGES, findPage, type Page } from './pages'
 import { normalize, tokenAnchor } from './text'
 import { ICON_CATEGORIES, PRODUCT_LABELS, type GlossaryEntry, type IconEntry } from './types'
@@ -116,7 +116,7 @@ function buildIndex(): SearchItem[] {
           hash: `#${anchor}`,
           title: title.trim(),
           context: [page(id).title],
-          text: rules[anchor] ? rulesText(rules[anchor]).replaceAll('`', '') : '',
+          text: rules[anchor] ? rulesPlainText(rules[anchor]) : '',
           rank: 1
         })
       )

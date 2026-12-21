@@ -22,11 +22,7 @@ const rules = RULES['spacing-and-border']
 <template>
   <div class="foundation">
     <h2 id="spacing">Spacing</h2>
-    <p>
-      One spacing scale sets padding, margin, gap, width and height. It is the Tailwind CSS scale:
-      each step is 4 px (0.25 rem), and the step is the number in classes such as
-      <code>p-4</code>, <code>m-2</code>, <code>gap-6</code> or <code>w-10</code>.
-    </p>
+    <p v-for="text in rules.spacing" :key="text"><RuleText :text="text" /></p>
     <div class="table-frame">
       <table class="ds-table">
         <thead>
@@ -54,7 +50,7 @@ const rules = RULES['spacing-and-border']
     </div>
 
     <h2 id="border-radius">Border radius</h2>
-    <p>Rounded corners use the Tailwind CSS radius classes.</p>
+    <p v-for="text in rules['border-radius']" :key="text"><RuleText :text="text" /></p>
     <div class="table-frame">
       <table class="ds-table">
         <thead>
@@ -88,10 +84,7 @@ const rules = RULES['spacing-and-border']
     </div>
 
     <h2 id="border-width">Border width</h2>
-    <p>
-      Border widths use the Tailwind CSS border classes. The border color comes from the border
-      color tokens.
-    </p>
+    <p v-for="text in rules['border-width']" :key="text"><RuleText :text="text" /></p>
     <div class="table-frame">
       <table class="ds-table">
         <thead>

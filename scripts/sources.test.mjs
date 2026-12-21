@@ -161,10 +161,15 @@ const RULE_NOTES = {
     'line-length': () => data['foundations.json'].typography.lineLength.note
   },
   iconography: {
+    'icon-library': () => data['foundations.json'].iconography.note,
     style: () => data['icons.json'].note,
-    'icon-meanings': () => data['icons.json'].note
+    'icon-meanings': () => data['icons.json'].note,
+    'custom-icons': () => data['icons.json'].note
   },
   'spacing-and-border': {
+    spacing: () => data['foundations.json'].spacingAndBorder.note,
+    'border-radius': () => data['foundations.json'].spacingAndBorder.note,
+    'border-width': () => data['foundations.json'].spacingAndBorder.note,
     'focus-ring': () => data['foundations.json'].spacingAndBorder.focusRing.note,
     'focus-ring-status': () => data['foundations.json'].spacingAndBorder.focusRing.note
   },

@@ -12,7 +12,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-const { RULES } = await import('../src/foundation-rules.ts')
+const { RULES, RULE_LINK } = await import('../src/foundation-rules.ts')
 
 const VIEWS = {
   colors: 'ColorsView',
@@ -35,8 +35,10 @@ for (const [page, sections] of Object.entries(RULES)) {
       for (const rule of rules) {
         assert.match(rule, /^[A-Z].*\.$/s, `a sentence: ${rule}`)
         assert.equal(rule.split('`').length % 2, 1, `unclosed backtick: ${rule}`)
-        // RuleText shows only text and code
-        assert.doesNotMatch(rule, /\]\(|\*\*|\{\{|\n/, `markup: ${rule}`)
+        // RuleText shows only text, code and links to other sites
+        assert.doesNotMatch(rule, /\*\*|\{\{|\n/, `markup: ${rule}`)
+        const links = [...rule.matchAll(/\]\(/g)].length
+        assert.equal([...rule.matchAll(RULE_LINK)].length, links, `a link not to https: ${rule}`)
         // the same text in a JSON note names no column or table of the site
         assert.doesNotMatch(rule, /\bcolumns?\b|\bthe table\b/i, `names the site: ${rule}`)
       }

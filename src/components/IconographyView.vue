@@ -140,22 +140,7 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
 <template>
   <div class="foundation">
     <h2 id="icon-library">Icon library</h2>
-    <p>
-      Icons come from the free set of
-      <a
-        href="https://fontawesome.com/search?ic=free&s=solid"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-primary-700 underline dark:text-primary-500"
-        >Font Awesome</a
-      >, in the Solid style. When Font Awesome has no suitable icon, use a Nethesis custom icon:
-      they follow the same design principles, so they fit with the rest.
-    </p>
-    <p>
-      In code, the free icons come from <code>@fortawesome/free-solid-svg-icons</code> and the
-      custom icons from the Nethesis packages, installed from GitHub. Show them with the
-      <code>FontAwesomeIcon</code> component of <code>@fortawesome/vue-fontawesome</code>.
-    </p>
+    <p v-for="text in rules['icon-library']" :key="text"><RuleText :text="text" /></p>
     <pre
       class="mb-4 max-w-3xl overflow-x-auto rounded-md bg-gray-100 p-4 text-[0.8125rem] leading-5 dark:bg-gray-800"
     ><code>{{ PACKAGES }}</code></pre>
@@ -338,14 +323,8 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
 
     <h2 id="custom-icons">Custom icons</h2>
     <p>
-      The icons of the Nethesis packages. Flags and application icons are only in the
-      <a
-        href="https://www.figma.com/design/ZRZzzlqb9GfB9Xdz6iGufh/Nebula-Design-System?node-id=25-8058"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-primary-700 underline dark:text-primary-500"
-        >Iconography page of the Nebula Figma file</a
-      >.
+      The icons of the Nethesis packages.
+      <RuleText v-for="text in rules['custom-icons']" :key="text" :text="text" />
     </p>
     <template v-for="group in CUSTOM_ICONS" :key="group.id">
       <h3 :id="group.id">{{ group.title }}</h3>

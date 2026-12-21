@@ -7,8 +7,8 @@
 // and the agents never get different rules.
 //
 // The rules of each page are grouped by the id of the heading they sit under.
-// A rule is plain text, with code in backticks: it must read well both on the
-// site and in a JSON note, so it names no column, table or field. What only
+// A rule is plain text, with code in backticks and links to other sites as
+// [text](https://…): it must read well both on the site and in a JSON note, so it names no column, table or field. What only
 // one of the two needs, such as what a column of the site shows or what a
 // field of a JSON file holds, stays in the view or in the note.
 
@@ -33,6 +33,10 @@ export const RULES = {
     ]
   },
   iconography: {
+    'icon-library': [
+      'Icons come from the free set of [Font Awesome](https://fontawesome.com/search?ic=free&s=solid), in the Solid style. When Font Awesome has no suitable icon, use a Nethesis custom icon: they follow the same design principles, so they fit with the rest.',
+      'In code, the free icons come from `@fortawesome/free-solid-svg-icons` and the custom icons from the Nethesis packages, installed from GitHub. Show them with the `FontAwesomeIcon` component of `@fortawesome/vue-fontawesome`.'
+    ],
     // the Solid style, then the Light style
     style: [
       'Solid is the standard style, used by every component.',
@@ -42,9 +46,19 @@ export const RULES = {
       'Use the same icon for the same meaning in every product.',
       'When a meaning is missing, you can use a new icon: a Font Awesome Solid icon that no other meaning uses, or a Nethesis custom icon that has no meaning yet. Point it out in the pull request, so that the UX team can review the choice and add the meaning.',
       'Inside a badge, do not use the `circle-*` icons: use the same icon without the circle, such as `check` instead of `circle-check`.'
+    ],
+    'custom-icons': [
+      'Flags and application icons are only in the [Iconography page of the Nebula Figma file](https://www.figma.com/design/ZRZzzlqb9GfB9Xdz6iGufh/Nebula-Design-System?node-id=25-8058).'
     ]
   },
   'spacing-and-border': {
+    spacing: [
+      'One spacing scale sets padding, margin, gap, width and height. It is the Tailwind CSS scale: each step is 4 px (0.25 rem), and the step is the number in classes such as `p-4`, `m-2`, `gap-6` or `w-10`.'
+    ],
+    'border-radius': ['Rounded corners use the Tailwind CSS radius classes.'],
+    'border-width': [
+      'Border widths use the Tailwind CSS border classes. The border color comes from the border color tokens.'
+    ],
     'focus-ring': [
       'The focus ring shows which element has the keyboard focus, and its color depends on the product. Focus ring 1 is a 2 px ring around the element. Focus ring 2 leaves a 2 px gap between the element and the ring. Focus ring 2 primary uses shade 700 instead of 500: Figma does not say where to use it.',
       'In code, the primary palette is the palette of the product, so the same classes work in every product: `ring-2 ring-primary-500` for focus ring 1 and `ring-2 ring-primary-500 ring-offset-2` for focus ring 2, after the `focus-visible:` prefix, or `focus:`. In the dark theme the ring takes shade 300 (`dark:focus-visible:ring-primary-300`), the dark value of the `Product Primary/<product>/Focus` token, and the gap of focus ring 2 takes the color of the background, such as `dark:focus-visible:ring-offset-primary-950`.'
@@ -63,5 +77,12 @@ export const RULES = {
   }
 } as const satisfies Partial<Record<PageId, Record<string, readonly string[]>>>
 
-// the rules under one heading, as one text for a JSON note or the search
+// the rules under one heading, as one text for a JSON note
 export const rulesText = (rules: readonly string[]) => rules.join(' ')
+
+// A link of a rule: [text](https://…)
+export const RULE_LINK = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g
+
+// the rules under one heading as plain text, for the search
+export const rulesPlainText = (rules: readonly string[]) =>
+  rulesText(rules).replace(RULE_LINK, '$1').replaceAll('`', '')

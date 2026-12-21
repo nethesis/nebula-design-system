@@ -150,12 +150,19 @@ function foundations() {
     },
     iconography: {
       source: page('iconography'),
-      note: 'packages are the icon packages, with the version to install; sizes are the icon sizes. Which icon to use for each meaning, from which package, and how to import it: icons.json. Icons and screen readers: accessibility.md.',
+      note: `${rulesText(RULES.iconography['icon-library'])} packages are the icon packages, with the version to install; sizes are the icon sizes. Which icon to use for each meaning, from which package, and how to import it: icons.json. Icons and screen readers: accessibility.md.`,
       packages: ICON_PACKAGES,
       sizes: ICON_SIZES
     },
     spacingAndBorder: {
       source: page('spacing-and-border'),
+      note: [
+        RULES['spacing-and-border'].spacing,
+        RULES['spacing-and-border']['border-radius'],
+        RULES['spacing-and-border']['border-width']
+      ]
+        .map(rulesText)
+        .join(' '),
       spacing: SPACING.map((space) => ({ ...space, rem: rem(space.px) })),
       radii: RADII.map((radius) => ({ ...radius, rem: radius.px === 9999 ? null : rem(radius.px) })),
       borderWidths: BORDER_WIDTHS,
@@ -224,7 +231,7 @@ function icons() {
       .sort()
   return {
     source: page('iconography', 'icon-meanings'),
-    note: `${RULES.iconography['icon-meanings'][0]} icon is the kebab-case name: import it as fa + PascalCase (circle-plus: faCirclePlus) from the package of its pack, and pass the imported object to FontAwesomeIcon, from @fortawesome/vue-fontawesome; do not register icons with library.add() to use them by name. The packages and the sizes of icons are in foundations.json. ${rulesText(RULES.iconography.style)} light: true means that the entry also uses the ns-light icon of the same name, as its use says: sidebar entries, for example, use it for the inactive section and the solid one for the active section. avoid lists the Font Awesome Solid icons not to use for that meaning. products lists the products that use the entry; without it, the entry applies to every product. glossary lists the terms of the glossary for the actions and objects of the entry. link is the entry in the Iconography page, to cite in reviews. ${rulesText(RULES.iconography['icon-meanings'].slice(1))} customIconsWithoutMeaning lists the custom icons that have no meaning yet.`,
+    note: `${RULES.iconography['icon-meanings'][0]} icon is the kebab-case name: import it as fa + PascalCase (circle-plus: faCirclePlus) from the package of its pack, and pass the imported object to FontAwesomeIcon, from @fortawesome/vue-fontawesome; do not register icons with library.add() to use them by name. The packages and the sizes of icons are in foundations.json. ${rulesText(RULES.iconography.style)} light: true means that the entry also uses the ns-light icon of the same name, as its use says: sidebar entries, for example, use it for the inactive section and the solid one for the active section. avoid lists the Font Awesome Solid icons not to use for that meaning. products lists the products that use the entry; without it, the entry applies to every product. glossary lists the terms of the glossary for the actions and objects of the entry. link is the entry in the Iconography page, to cite in reviews. ${rulesText(RULES.iconography['icon-meanings'].slice(1))} customIconsWithoutMeaning lists the custom icons that have no meaning yet. ${rulesText(RULES.iconography['custom-icons'])}`,
     packs: Object.fromEntries(
       ICON_PACKAGES.map(({ pack, name }) => [pack, { label: ICON_PACK_LABELS[pack], package: name }])
     ),
