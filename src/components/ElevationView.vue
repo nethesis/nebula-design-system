@@ -6,6 +6,10 @@
 <script setup lang="ts">
 import { ELEVATION, SHADOWS } from '../foundations'
 import { useTheme } from '../composables/useTheme'
+import { RULES } from '../foundation-rules'
+import RuleText from './RuleText.vue'
+
+const rules = RULES['elevation-and-shadow']
 
 const { isDark } = useTheme()
 </script>
@@ -13,11 +17,7 @@ const { isDark } = useTheme()
 <template>
   <div class="foundation">
     <h2 id="elevation">Elevation</h2>
-    <p>
-      Elevation and shadow give depth to the interface, and build a visual hierarchy that guides the
-      attention of users. Each level, from L0 to L4, has a surface color from the gray palette, and
-      the table says where it goes.
-    </p>
+    <p v-for="text in rules.elevation" :key="text"><RuleText :text="text" /></p>
     <p>The example follows the theme selected in the top bar.</p>
     <div
       class="mb-6 grid max-w-3xl grid-cols-[6rem_1fr] grid-rows-[auto_1fr] overflow-hidden rounded-md border border-gray-200 text-xs dark:border-gray-700"
@@ -70,11 +70,7 @@ const { isDark } = useTheme()
     </div>
 
     <h2 id="shadow">Shadow</h2>
-    <p>
-      Shadows apply to components such as cards, buttons, modals and tooltips, and give subtle cues
-      about interactivity and layering. Each Figma shadow token matches a Tailwind CSS shadow class.
-      In the dark theme the shadows are gray instead of black, and the drawer shadow is darker.
-    </p>
+    <p v-for="text in rules.shadow" :key="text"><RuleText :text="text" /></p>
     <div class="table-frame">
       <table class="ds-table">
         <thead>

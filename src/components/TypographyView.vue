@@ -4,7 +4,11 @@
 -->
 
 <script setup lang="ts">
-import { FONT_WEIGHTS, LINE_LENGTH, TEXT_SIZES, TEXT_STYLE_GROUPS } from '../foundations'
+import { FONT_WEIGHTS, TEXT_SIZES, TEXT_STYLE_GROUPS } from '../foundations'
+import { RULES } from '../foundation-rules'
+import RuleText from './RuleText.vue'
+
+const rules = RULES.typography
 
 const SAMPLE = 'The quick brown fox jumps over the lazy dog'
 
@@ -25,14 +29,7 @@ const inlineStyle = (size: number, lineHeight: number) => ({
 <template>
   <div class="foundation">
     <h2 id="typeface">Typeface</h2>
-    <p>
-      Poppins, a geometric sans-serif typeface designed by Indian Type Foundry. Use only two of its
-      weights: Regular for body text, Medium for headings, labels and buttons.
-    </p>
-    <p>
-      Load both weights. The default import of <code>@fontsource/poppins</code> includes only
-      Regular, and the browser then fakes Medium by thickening Regular.
-    </p>
+    <p v-for="text in rules.typeface" :key="text"><RuleText :text="text" /></p>
     <div class="grid max-w-3xl gap-4 sm:grid-cols-2">
       <div
         v-for="weight in FONT_WEIGHTS"
@@ -90,11 +87,7 @@ const inlineStyle = (size: number, lineHeight: number) => ({
     </div>
 
     <h2 id="line-length">Line length</h2>
-    <p>
-      Keep paragraphs of running text, such as the description of a page, at most
-      {{ LINE_LENGTH.px }} px wide with <code>{{ LINE_LENGTH.className }}</code>: longer lines are
-      hard to read. Tables, forms and other content can be wider.
-    </p>
+    <p v-for="text in rules['line-length']" :key="text"><RuleText :text="text" /></p>
 
     <h2 id="text-styles">Text styles</h2>
     <p>The text styles of Figma, with the Tailwind classes that reproduce them.</p>

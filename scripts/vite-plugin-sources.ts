@@ -49,6 +49,7 @@ import {
   focusRing2
 } from '../src/foundations.ts'
 import { tokenAnchor } from '../src/text.ts'
+import { RULES, rulesText } from '../src/foundation-rules.ts'
 import { PAGE_TEXTS, SITE, type PageId } from '../src/page-texts.ts'
 import {
   ICON_CATEGORIES,
@@ -113,7 +114,7 @@ function colors() {
   return {
     source: page('colors'),
     exportedAt: EXPORTED_AT,
-    note: 'Use these semantic tokens, not the colors of the palettes. light and dark are the values of a token in the two themes; tailwind is the Tailwind color to use in code. In code, the primary palette is the palette of the product, so the Product Primary and product link tokens use primary-* colors. Text in the primary color looks like a link: use it only for text that does something when clicked. classes are the Tailwind classes for both themes; they are null when the utility depends on the component (text, background, border…) or when a value has no Tailwind color: then build them from the two tailwind colors, as in text-primary-700 dark:text-primary-500. link is the token in the Colors page, to cite in reviews.',
+    note: `${rulesText(RULES.colors.tokens)} light and dark are the values of a token in the two themes; tailwind is the Tailwind color to use in code. classes are the Tailwind classes for both themes; they are null when the utility depends on the component (text, background, border…) or when a value has no Tailwind color: then build them from the two tailwind colors, as in text-primary-700 dark:text-primary-500. link is the token in the Colors page, to cite in reviews.`,
     groups: GROUPS.map((group) => ({
       ...group,
       link: page('colors', groupAnchor(group.name)),
@@ -138,28 +139,35 @@ function foundations() {
     note: 'Each section has its source, the page of the site it comes from. px values are CSS pixels; rem values assume a 16 px root font size.',
     typography: {
       source: page('typography'),
-      typeface: TYPEFACE,
+      typeface: { ...TYPEFACE, note: rulesText(RULES.typography.typeface) },
       weights: FONT_WEIGHTS,
       sizes: TEXT_SIZES,
       lineLength: {
         ...LINE_LENGTH,
-        note: 'The widest a paragraph of running text should be, such as the description of a page: longer lines are hard to read. Tables, forms and other content can be wider.'
+        note: rulesText(RULES.typography['line-length'])
       },
       textStyles: TEXT_STYLE_GROUPS
     },
     iconography: {
       source: page('iconography'),
-      note: 'packages are the icon packages, with the version to install; sizes are the icon sizes. Which icon to use for each meaning, from which package, and how to import it: icons.json. Icons and screen readers: accessibility.md.',
+      note: `${rulesText(RULES.iconography['icon-library'])} packages are the icon packages, with the version to install; sizes are the icon sizes. Which icon to use for each meaning, from which package, and how to import it: icons.json. Icons and screen readers: accessibility.md.`,
       packages: ICON_PACKAGES,
       sizes: ICON_SIZES
     },
     spacingAndBorder: {
       source: page('spacing-and-border'),
+      note: [
+        RULES['spacing-and-border'].spacing,
+        RULES['spacing-and-border']['border-radius'],
+        RULES['spacing-and-border']['border-width']
+      ]
+        .map(rulesText)
+        .join(' '),
       spacing: SPACING.map((space) => ({ ...space, rem: rem(space.px) })),
       radii: RADII.map((radius) => ({ ...radius, rem: radius.px === 9999 ? null : rem(radius.px) })),
       borderWidths: BORDER_WIDTHS,
       focusRing: {
-        note: 'The focus ring shows which element has the keyboard focus. Focus ring 1 is a 2 px ring around the element; focus ring 2 leaves a 2 px gap between the element and the ring. Focus ring 2 primary uses shade 700 instead of 500: Figma does not say where to use it. The classes use the primary palette, so they are the same in every product: focus-visible:ring-2 focus-visible:ring-primary-500 for focus ring 1, plus focus-visible:ring-offset-2 for focus ring 2; the focus: prefix works too, in place of focus-visible:. In the dark theme the ring takes shade 300 (dark:focus-visible:ring-primary-300), the dark value of the Product Primary/<product>/Focus token, and the gap the color of the background (dark:focus-visible:ring-offset-primary-950). On a status color, focus ring 2 uses the classes of that status. styles are the box-shadow values of the Figma effect styles.',
+        note: `${rulesText(RULES['spacing-and-border']['focus-ring'])} ${rulesText(RULES['spacing-and-border']['focus-ring-status'])} products gives, for each product, its palette, the ring color and the color of focus ring 2 primary (primary); status gives the ring color, the gap color and the classes of each status. styles are the box-shadow values of the Figma effect styles.`,
         styles: {
           'Focus ring/1': focusRing1('<ring color>'),
           'Focus ring/2': focusRing2('<ring color>', '<gap color, white by default>')
@@ -170,7 +178,7 @@ function foundations() {
     },
     elevationAndShadow: {
       source: page('elevation-and-shadow'),
-      note: 'Each elevation level, from L0 to L4, is a surface color of the gray palette, and its use says where it goes. Shadows apply to components such as cards, buttons, modals and tooltips; in the dark theme they are gray instead of black.',
+      note: `${rulesText(RULES['elevation-and-shadow'].elevation)} ${rulesText(RULES['elevation-and-shadow'].shadow)}`,
       elevation: ELEVATION,
       shadows: SHADOWS
     }
@@ -223,7 +231,7 @@ function icons() {
       .sort()
   return {
     source: page('iconography', 'icon-meanings'),
-    note: 'Use the same icon for the same meaning in every product; NethServer 8 modules, which follow the Carbon Design System, are excluded. icon is the kebab-case name: import it as fa + PascalCase (circle-plus: faCirclePlus) from the package of its pack, and pass the imported object to FontAwesomeIcon, from @fortawesome/vue-fontawesome; do not register icons with library.add() to use them by name. The packages and the sizes of icons are in foundations.json. light: true means that the entry also uses the ns-light icon of the same name, as its use says: sidebar entries, for example, use it for the inactive section and the solid one for the active section. Use the ns-light icons only for those entries. avoid lists the Font Awesome Solid icons not to use for that meaning. products lists the products that use the entry; without it, the entry applies to every product. glossary lists the terms of the glossary for the actions and objects of the entry. link is the entry in the Iconography page, to cite in reviews. When a meaning is missing, you can use a new icon: a Font Awesome Solid icon that no other meaning uses, or a custom icon of customIconsWithoutMeaning, which have no meaning yet. Point it out in the pull request, so that the UX team can review the choice and add the meaning to the dictionary. Inside a badge, do not use the circle-* icons: use the same icon without the circle, such as check instead of circle-check.',
+    note: `${RULES.iconography['icon-meanings'][0]} icon is the kebab-case name: import it as fa + PascalCase (circle-plus: faCirclePlus) from the package of its pack, and pass the imported object to FontAwesomeIcon, from @fortawesome/vue-fontawesome; do not register icons with library.add() to use them by name. The packages and the sizes of icons are in foundations.json. ${rulesText(RULES.iconography.style)} light: true means that the entry also uses the ns-light icon of the same name, as its use says: sidebar entries, for example, use it for the inactive section and the solid one for the active section. avoid lists the Font Awesome Solid icons not to use for that meaning. products lists the products that use the entry; without it, the entry applies to every product. glossary lists the terms of the glossary for the actions and objects of the entry. link is the entry in the Iconography page, to cite in reviews. ${rulesText(RULES.iconography['icon-meanings'].slice(1))} customIconsWithoutMeaning lists the custom icons that have no meaning yet. ${rulesText(RULES.iconography['custom-icons'])}`,
     packs: Object.fromEntries(
       ICON_PACKAGES.map(({ pack, name }) => [pack, { label: ICON_PACK_LABELS[pack], package: name }])
     ),

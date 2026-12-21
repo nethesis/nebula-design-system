@@ -29,6 +29,8 @@ import { ICON_PACKAGES, ICON_SIZES } from '../foundations'
 import { normalize } from '../text'
 import { useCopyLink } from '../composables/useCopyLink'
 import CopyLinkButton from './CopyLinkButton.vue'
+import RuleText from './RuleText.vue'
+import { RULES } from '../foundation-rules'
 import {
   ICON_CATEGORIES,
   ICON_PACK_LABELS,
@@ -64,6 +66,14 @@ const CUSTOM_ICONS = [
     packageName: '@nethesis/nethesis-brands-svg-icons',
     icons: icons(fab)
   }
+]
+
+const rules = RULES.iconography
+
+// the two styles, each with its rule
+const STYLES = [
+  { title: 'Solid', icon: fas.faUnitGroups, rule: rules.style[0] },
+  { title: 'Light', icon: fal.faUnitGroups, rule: rules.style[1] }
 ]
 
 // the icon dictionary of icons.yaml
@@ -130,64 +140,33 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
 <template>
   <div class="foundation">
     <h2 id="icon-library">Icon library</h2>
-    <p>
-      Icons come from the free set of
-      <a
-        href="https://fontawesome.com/search?ic=free&s=solid"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-primary-700 underline dark:text-primary-500"
-        >Font Awesome</a
-      >, in the Solid style. When Font Awesome has no suitable icon, use a Nethesis custom icon:
-      they follow the same design principles, so they fit with the rest.
-    </p>
-    <p>
-      In code, the free icons come from <code>@fortawesome/free-solid-svg-icons</code> and the
-      custom icons from the Nethesis packages, installed from GitHub. Show them with the
-      <code>FontAwesomeIcon</code> component of <code>@fortawesome/vue-fontawesome</code>.
-    </p>
+    <p v-for="text in rules['icon-library']" :key="text"><RuleText :text="text" /></p>
     <pre
       class="mb-4 max-w-3xl overflow-x-auto rounded-md bg-gray-100 p-4 text-[0.8125rem] leading-5 dark:bg-gray-800"
     ><code>{{ PACKAGES }}</code></pre>
     <p>
-      An icon next to a text label is decorative: hide it from screen readers with
-      <code>aria-hidden="true"</code>. An icon without text needs a label, and a tooltip unless it is
-      a common icon button, as the
+      For icons and screen readers, see the
       <a
-        href="?page=writing-guidelines#buttons-and-actions"
+        href="?page=accessibility#screen-readers"
         class="text-primary-700 underline dark:text-primary-500"
-        >writing guidelines</a
-      >
-      explain for icon buttons.
+        >accessibility rules</a
+      >.
     </p>
 
     <h2 id="style">Style</h2>
     <div class="grid max-w-3xl gap-4 sm:grid-cols-2">
       <div
+        v-for="style in STYLES"
+        :key="style.title"
         class="rounded-lg border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-950"
       >
         <FontAwesomeIcon
-          :icon="fas.faUnitGroups"
+          :icon="style.icon"
           class="mb-3 size-6 text-gray-900 dark:text-gray-50"
           aria-hidden="true"
         />
-        <p class="mb-1 font-medium text-gray-900 dark:text-gray-50">Solid</p>
-        <p class="mb-0">The standard style, used by every component.</p>
-      </div>
-      <div
-        class="rounded-lg border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-950"
-      >
-        <FontAwesomeIcon
-          :icon="fal.faUnitGroups"
-          class="mb-3 size-6 text-gray-900 dark:text-gray-50"
-          aria-hidden="true"
-        />
-        <p class="mb-1 font-medium text-gray-900 dark:text-gray-50">Light</p>
-        <p class="mb-0">
-          Only for custom icons, and only where the meaning says so: the inactive sections of the
-          main sidebar, whose active section shows the Solid version of the same icon, and the
-          outline star of an object that is not a favorite.
-        </p>
+        <p class="mb-1 font-medium text-gray-900 dark:text-gray-50">{{ style.title }}</p>
+        <p class="mb-0"><RuleText :text="style.rule" /></p>
       </div>
     </div>
 
@@ -222,16 +201,12 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
     </div>
 
     <h2 id="icon-meanings">Meanings</h2>
+    <!-- the column is only on the site: the first rule gets a sentence about it -->
     <p>
-      Use the same icon for the same meaning in every product, and never an icon of its Avoid
-      column. When a meaning is missing, you can use a new icon: a Font Awesome Solid icon that no
-      other meaning uses, or a Nethesis custom icon that has no meaning yet. Point it out in the
-      pull request, so that the UX team can review the choice and add the meaning here.
+      <RuleText :text="rules['icon-meanings'][0]" /> Never use the icons in the Don't use column of a
+      meaning.
     </p>
-    <p>
-      Inside a badge, do not use the <code>circle-*</code> icons: use the same icon without the
-      circle, such as <code>check</code> instead of <code>circle-check</code>.
-    </p>
+    <p v-for="text in rules['icon-meanings'].slice(1)" :key="text"><RuleText :text="text" /></p>
     <NeTextInput
       v-model="textFilter"
       is-search
@@ -348,14 +323,8 @@ const PACKAGES = ICON_PACKAGES.map(({ name, version }) => `"${name}": "${version
 
     <h2 id="custom-icons">Custom icons</h2>
     <p>
-      The icons of the Nethesis packages. Flags and application icons are only in the
-      <a
-        href="https://www.figma.com/design/ZRZzzlqb9GfB9Xdz6iGufh/Nebula-Design-System?node-id=25-8058"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-primary-700 underline dark:text-primary-500"
-        >Iconography page of the Nebula Figma file</a
-      >.
+      The icons of the Nethesis packages.
+      <RuleText v-for="text in rules['custom-icons']" :key="text" :text="text" />
     </p>
     <template v-for="group in CUSTOM_ICONS" :key="group.id">
       <h3 :id="group.id">{{ group.title }}</h3>

@@ -13,16 +13,16 @@ import {
   focusRing1,
   focusRing2
 } from '../foundations'
+import { RULES } from '../foundation-rules'
+import RuleText from './RuleText.vue'
+
+const rules = RULES['spacing-and-border']
 </script>
 
 <template>
   <div class="foundation">
     <h2 id="spacing">Spacing</h2>
-    <p>
-      One spacing scale sets padding, margin, gap, width and height. It is the Tailwind CSS scale:
-      each step is 4 px (0.25 rem), and the step is the number in classes such as
-      <code>p-4</code>, <code>m-2</code>, <code>gap-6</code> or <code>w-10</code>.
-    </p>
+    <p v-for="text in rules.spacing" :key="text"><RuleText :text="text" /></p>
     <div class="table-frame">
       <table class="ds-table">
         <thead>
@@ -50,7 +50,7 @@ import {
     </div>
 
     <h2 id="border-radius">Border radius</h2>
-    <p>Rounded corners use the Tailwind CSS radius classes.</p>
+    <p v-for="text in rules['border-radius']" :key="text"><RuleText :text="text" /></p>
     <div class="table-frame">
       <table class="ds-table">
         <thead>
@@ -84,10 +84,7 @@ import {
     </div>
 
     <h2 id="border-width">Border width</h2>
-    <p>
-      Border widths use the Tailwind CSS border classes. The border color comes from the border
-      color tokens.
-    </p>
+    <p v-for="text in rules['border-width']" :key="text"><RuleText :text="text" /></p>
     <div class="table-frame">
       <table class="ds-table">
         <thead>
@@ -119,21 +116,7 @@ import {
     </div>
 
     <h2 id="focus-ring">Focus ring</h2>
-    <p>
-      The focus ring shows which element has the keyboard focus, and its color depends on the
-      product. Focus ring 1 is a 2 px ring around the element. Focus ring 2 leaves a 2 px gap
-      between the element and the ring. Focus ring 2 primary uses shade 700 instead of 500: Figma
-      does not say where to use it.
-    </p>
-    <p>
-      In code, the primary palette is the palette of the product, so the same classes work in every
-      product: <code>ring-2 ring-primary-500</code> for focus ring 1 and
-      <code>ring-2 ring-primary-500 ring-offset-2</code> for focus ring 2, after the
-      <code>focus:</code> or <code>focus-visible:</code> prefix. In the dark theme the ring takes
-      shade 300 (<code>dark:focus-visible:ring-primary-300</code>), the dark value of the
-      <code>Product Primary/&lt;product&gt;/Focus</code> token, and the gap of focus ring 2 takes the
-      color of the background, such as <code>dark:focus-visible:ring-offset-primary-950</code>.
-    </p>
+    <p v-for="text in rules['focus-ring']" :key="text"><RuleText :text="text" /></p>
     <div class="table-frame">
       <table class="ds-table">
         <thead>
@@ -171,11 +154,8 @@ import {
       </table>
     </div>
 
-    <h3>Status colors</h3>
-    <p>
-      Focus ring 2 also comes in the status colors. Its gap takes a light shade of the same color,
-      for elements on a colored background such as a notification.
-    </p>
+    <h3 id="focus-ring-status">Status colors</h3>
+    <p v-for="text in rules['focus-ring-status']" :key="text"><RuleText :text="text" /></p>
     <div class="table-frame">
       <table class="ds-table">
         <thead>

@@ -306,10 +306,10 @@
     it: [Cancella, Rimuovi, Archivia]
   notes: >-
     Use "Remove" when the object only leaves a list or an association and still exists, for
-    example a user removed from a group. For applications, use "Uninstall". When the deletion
-    has consequences beyond the object itself, ask for confirmation first. In My Nethesis, "Delete" is a soft delete: the object is kept, marked as
-    deleted, and can be restored; "Destroy" deletes it for good. "Archive" is avoided only as an action on an object: it
-    stays right for a file, such as a backup archive.
+    example a user removed from a group. For applications, use "Uninstall". In My Nethesis,
+    "Delete" is a soft delete: the object is kept, marked as deleted, and can be restored;
+    "Destroy" deletes it for good. "Archive" is avoided only as an action on an object: it stays
+    right for a file, such as a backup archive.
   see:
     - writing-guidelines#delete-confirmation
     - writing-guidelines#delete-and-destroy-confirmation

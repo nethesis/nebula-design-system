@@ -12,6 +12,7 @@ import glossary from './generated/glossary.json'
 import iconEntries from './generated/icons.json'
 import { GROUPS, SEMANTIC, groupAnchor, tailwindClasses } from './colors'
 import { TEXT_STYLE_GROUPS } from './foundations'
+import { RULES, rulesPlainText } from './foundation-rules'
 import { PAGES, findPage, type Page } from './pages'
 import { normalize, tokenAnchor } from './text'
 import { ICON_CATEGORIES, PRODUCT_LABELS, type GlossaryEntry, type IconEntry } from './types'
@@ -70,7 +71,7 @@ const viewSources = import.meta.glob<string>('./components/*View.vue', {
   import: 'default',
   eager: true
 })
-const VIEWS: Record<string, string> = {
+const VIEWS: Record<keyof typeof RULES, string> = {
   colors: 'ColorsView',
   typography: 'TypographyView',
   iconography: 'IconographyView',
@@ -106,6 +107,8 @@ function buildIndex(): SearchItem[] {
   for (const [id, view] of Object.entries(VIEWS)) {
     const source = viewSources[`./components/${view}.vue`]
     if (source === undefined) throw new Error(`search: missing ${view}.vue`)
+    // the rules under a heading are the text of its section
+    const rules: Record<string, readonly string[]> = RULES[id as keyof typeof RULES]
     for (const [, , anchor, title] of source.matchAll(HEADING)) {
       items.push(
         item({
@@ -113,7 +116,7 @@ function buildIndex(): SearchItem[] {
           hash: `#${anchor}`,
           title: title.trim(),
           context: [page(id).title],
-          text: '',
+          text: rules[anchor] ? rulesPlainText(rules[anchor]) : '',
           rank: 1
         })
       )
