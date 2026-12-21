@@ -19,6 +19,7 @@ execFileSync(process.execPath, [new URL('./build-data.mjs', import.meta.url).pat
 const { SOURCES, PAGE_FILES, SITE } = await import('./vite-plugin-sources.ts')
 const { GROUPS, SEMANTIC, groupAnchor } = await import('../src/colors.ts')
 const { tokenAnchor } = await import('../src/text.ts')
+const { RULES } = await import('../src/foundation-rules.ts')
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const files = Object.fromEntries(Object.entries(SOURCES).map(([name, build]) => [name, build()]))
@@ -149,4 +150,37 @@ test('the links of the entries are unique', () => {
     ...data['colors.json'].groups.flatMap((group) => group.tokens)
   ].map((entry) => entry.link)
   assert.equal(new Set(links).size, links.length)
+})
+
+// The note that holds the rules of each heading of the foundations pages
+// (src/foundation-rules.ts): agents read the same rules as the site.
+const RULE_NOTES = {
+  colors: { tokens: () => data['colors.json'].note },
+  typography: {
+    typeface: () => data['foundations.json'].typography.typeface.note,
+    'line-length': () => data['foundations.json'].typography.lineLength.note
+  },
+  iconography: {
+    style: () => data['icons.json'].note,
+    'icon-meanings': () => data['icons.json'].note
+  },
+  'spacing-and-border': {
+    'focus-ring': () => data['foundations.json'].spacingAndBorder.focusRing.note,
+    'focus-ring-status': () => data['foundations.json'].spacingAndBorder.focusRing.note
+  },
+  'elevation-and-shadow': {
+    elevation: () => data['foundations.json'].elevationAndShadow.note,
+    shadow: () => data['foundations.json'].elevationAndShadow.note
+  }
+}
+
+test('every rule of the foundations pages is in a published note', () => {
+  assert.deepEqual(Object.keys(RULE_NOTES).sort(), Object.keys(RULES).sort())
+  for (const [page, sections] of Object.entries(RULES)) {
+    assert.deepEqual(Object.keys(RULE_NOTES[page]).sort(), Object.keys(sections).sort(), page)
+    for (const [section, rules] of Object.entries(sections)) {
+      const note = RULE_NOTES[page][section]()
+      for (const rule of rules) assert.ok(note.includes(rule), `${page} ${section}: ${rule}`)
+    }
+  }
 })

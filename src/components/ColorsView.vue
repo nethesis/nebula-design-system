@@ -18,6 +18,10 @@ import {
   type ColorValue
 } from '../colors'
 import { tokenAnchor } from '../text'
+import { RULES } from '../foundation-rules'
+import RuleText from './RuleText.vue'
+
+const rules = RULES.colors
 
 const textFilter = ref('')
 const query = computed(() => textFilter.value.trim().toLowerCase())
@@ -53,19 +57,10 @@ const label = (value: ColorValue) => value.ref ?? value.hex
 <template>
   <div class="foundation">
     <h2 id="tokens">Tokens</h2>
+    <p v-for="text in rules.tokens" :key="text"><RuleText :text="text" /></p>
     <p>
-      Use the semantic tokens, not the primitive colors: each token says what a color is for, and
-      has a value for the light theme and one for the dark theme. The classes column gives the
-      Tailwind CSS classes that reproduce a token in both themes.
-    </p>
-    <p>
-      In code, the primary palette is the palette of the product, so the Product Primary and product
-      link tokens use <code>primary-*</code> classes. Tokens without classes use a color that is not
-      in Tailwind CSS.
-    </p>
-    <p>
-      Text in the primary color looks like a link: use it only for text that does something when
-      clicked.
+      The classes column gives the Tailwind CSS classes that reproduce a token in both themes.
+      Tokens without classes use a color that is not in Tailwind CSS.
     </p>
     <p class="text-xs text-gray-500 dark:text-gray-400">
       Exported from the Nebula Figma file on {{ EXPORTED_AT }}.
